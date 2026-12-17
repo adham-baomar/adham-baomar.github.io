@@ -194,6 +194,17 @@
     </tr>
   </table>
 
+  <h3>Contraintes d'un environnement fermé (air-gapped)</h3>
+  <table>
+    <tr><th>Contrainte</th><th>Traitement dans le laboratoire</th><th>État</th></tr>
+    <tr><td>Révocation sans repli Internet</td><td>CDP / AIA en HTTP et répondeur OCSP internes (PKI-SVC) ; CRL racine apportée par transfert manuel</td><td><span class="st st-ok">En place</span></td></tr>
+    <tr><td>Racine hors réseau</td><td>ROOTCA sans carte réseau ; CSR, certificats et CRL échangés par transfert manuel</td><td><span class="st st-ok">En place</span></td></tr>
+    <tr><td>Temps sans NTP externe</td><td>Source unique (émulateur PDC), écart &lt; 2 s ; horloge locale du PDC = exception du labo, source de référence à définir</td><td><span class="st st-wip">En cours</span></td></tr>
+    <tr><td>Sauvegarde et reprise sans cloud</td><td>Sauvegardes System State + AC exploitables (P0) ; restauration de forêt testée en bulle isolée (P1)</td><td><span class="st st-wip">En cours</span></td></tr>
+    <tr><td>Journalisation hors du Tier 0</td><td>Export sortant unidirectionnel vers une collecte d'audit (cible P2 / P3)</td><td><span class="st st-todo">À venir</span></td></tr>
+    <tr><td>Correctifs et signatures antivirus hors ligne</td><td>Non couverts à ce stade</td><td><span class="st st-todo">À venir</span></td></tr>
+  </table>
+
   <h3>Référentiels appliqués</h3>
   <table>
     <tr><th>Référentiel</th><th>Usage dans le projet</th></tr>
@@ -469,6 +480,10 @@
     <tr><td>Modèles AD CS v1 encore publiés</td><td>Dépublication avec la PKI G2 (P1)</td></tr>
     <tr><td>Audit de l'AC sans effet (sous-catégorie « Services de certification » inactive)</td><td>GPO d'audit T0 (P1)</td></tr>
     <tr><td>vCenter 7.0 hors support général · DC et PAW en édition d'évaluation</td><td>Mise à niveau et migration sous licence (P2)</td></tr>
+    <tr><td>Compte <code>krbtgt</code> jamais renouvelé</td><td>Double rotation (P1)</td></tr>
+    <tr><td>NetBIOS encore actif (LLMNR déjà désactivé)</td><td>Désactivation à planifier</td></tr>
+    <tr><td><code>PolicyT2</code> relevée en audit le 02/12 (refus prouvé ensuite par l'évènement 105)</td><td>Confirmation du mode appliqué</td></tr>
+    <tr><td>Hôte d'administration Linux classé Tier 0 de fait</td><td>Fermeture de l'ancien chemin SSH (P0) ; PAW Windows 11 Entreprise (P2)</td></tr>
   </table>
 
   <h3>Indicateurs de pilotage</h3>
