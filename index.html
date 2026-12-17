@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio d'Adham BAOMAR, ingénieur cybersécurité Active Directory &amp; Identity Security : Tiering, PKI AD CS, durcissement et audit.">
+<link rel="canonical" href="https://adham75.github.io/">
+<meta property="og:url" content="https://adham75.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="BAOMAR Adham — Portfolio cybersécurité Active Directory">
+<meta property="og:description" content="Dossier d'architecture AD-PKI : Tiering T0/T1/T2, silos Kerberos, PKI AD CS à deux niveaux, catalogue ESC audité, PingCastle 20/100.">
+<title>BAOMAR Adham — Portfolio</title>
+<style>
+  :root {
+    /* Charte alignée sur le dossier ad-lab.html */
+    --bg: #0f172a;
+    --bg-card: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent2: #34d399;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+ 
+  header {
+    padding: 48px 0 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  header h1 { font-size: 2rem; }
+  header h1 span { color: var(--accent); }
+  .subtitle { color: var(--text-muted); margin-top: 6px; font-size: 1.05rem; }
+ 
+  nav { margin-top: 16px; display: flex; gap: 16px; flex-wrap: wrap; }
+  nav a {
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: border-color .2s;
+  }
+  nav a:hover { border-color: var(--accent); }
+ 
+  section { padding: 36px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  h2 { font-size: 1.4rem; margin-bottom: 16px; }
+  h2::before { content: "> "; color: var(--accent); }
+ 
+  p.desc { color: var(--text-muted); margin-bottom: 12px; }
+ 
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1.1rem; }
+  .card .domaine {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    color: var(--accent);
+    font-size: 0.85rem;
+    margin: 4px 0 10px;
+  }
+  .card p { color: var(--text-muted); font-size: 0.95rem; }
+  .tags { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2px 10px;
+  }
+  .card .lire {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--accent);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .card .lire:hover {
+    border-color: var(--accent);
+  }
+  .card .intro { margin-bottom: 10px; }
+  .card .points {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding-left: 20px;
+    margin-bottom: 14px;
+    line-height: 1.7;
+  }
+  .card .points strong { color: var(--accent2); }
+  code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 0.85em;
+    color: var(--accent);
+    background: rgba(56,189,248,.08);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .desc a { color: var(--accent); }
+ 
+  footer {
+    padding: 24px 0 40px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+ 
+  <header>
+    <h1>BAOMAR Adham<span>_</span></h1>
+    <p class="subtitle">Ingénieur Cybersécurité — Active Directory &amp; Identity Security</p>
+    <nav>
+      <a href="https://github.com/adham75" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a id="contact" href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener" data-u="adham.baomar9" data-d="gmail.com">Contact</a>
+      <a href="#cv">CV</a>
+      <a href="#projets">Projets</a>
+    </nav>
+  </header>
+ 
+  <main>
+ 
+    <section id="apropos">
+      <h2>À propos</h2>
+      <p class="desc">
+        Ingénieur Cybersécurité spécialisé Active Directory &amp; Identity Security,
+        avec plus de 8 ans d'expérience sur des infrastructures IT critiques
+        (Thales, défense, secteur public). Intervenu en mission de remédiation
+        AD complète en mission client : score PingCastle réduit de 100 à 20 points, remédiation
+        ESC1/ESC4, durcissement NTLMv1, Protected Users, RPC/Coercion.
+      </p>
+      <p class="desc">
+        Expertise en architecture AD avancée : Tiering Model T0/T1/T2,
+        Authentication Policy Silos, Kerberos Armoring. Mon background DevOps
+        (Ansible, Terraform, CI/CD) apporte une approche infrastructure-as-code
+        à la sécurité. Habitué au reporting RSSI et à la documentation technique.
+      </p>
+    </section>
+ 
+    <section id="cv">
+      <h2>CV</h2>
+      <p class="desc">
+        Consultez mon parcours complet.
+        <a href="CV_Adham_BAOMAR_2026_ATS.pdf">Télécharger le CV (PDF)</a>
+      </p>
+    </section>
+ 
+    <section id="projets">
+      <h2>Projets de lab</h2>
+ 
+    <div class="card">
+      <h3>AD-PKI — Architecture de référence pour environnements air-gapped</h3>
+      <p class="domaine">Domaine interne : lab.local · 10 VM actives (VMware vSphere)</p>
+      <p class="intro">
+        Conception, audit et durcissement complet d'un socle Active Directory &amp; PKI AD CS inspiré des exigences ANSSI et secteur Défense :
+      </p>
+      <ul class="points">
+        <li><strong>Tiering &amp; Identité :</strong> Cloisonnement T0/T1/T2, Authentication Policy Silos, Kerberos FAST et accès PAW-T0 sans secret exposé.</li>
+        <li><strong>PKI AD CS :</strong> Hiérarchie à 2 niveaux (Root CA offline, 2 SubCA, OCSP), 11 vecteurs ESC contrôlés absents (ESC1–8, 11, 13, 16).</li>
+        <li><strong>Durcissement &amp; Audit :</strong> 27 GPO de sécurité, scripts PowerShell idempotents (<code>-WhatIf</code>) et score PingCastle à 20/100.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Active Directory</span>
+        <span class="tag">PKI AD CS &amp; OCSP</span>
+        <span class="tag">Kerberos Silos / FAST</span>
+        <span class="tag">Tiering &amp; PAW</span>
+        <span class="tag">ANSSI / MITRE ATT&amp;CK</span>
+        <span class="tag">PingCastle / AD-Miner</span>
+        <span class="tag">PowerShell</span>
+      </div>
+      <a class="lire" href="ad-lab.html">Lire le dossier d'architecture complet →</a>
+    </div>
+ 
+ 
+ 
+      <!-- Pour ajouter un projet : copiez-collez le bloc .card ci-dessus -->
+ 
+    </section>
+ 
+  </main>
+ 
+  <footer>
+    &copy; BAOMAR Adham — Hébergé avec GitHub Pages.
+  </footer>
+ 
+</div>
+<!-- Contact : adresse assemblée au clic pour la soustraire aux robots qui lisent le HTML.
+     Sans JavaScript, le lien renvoie vers LinkedIn. -->
+<script>
+  document.getElementById('contact').addEventListener('click', function (e) {
+    e.preventDefault();
+    window.location.href = 'mailto:' + this.dataset.u + '\u0040' + this.dataset.d;
+  });
+</script>
+</body>
+</html>
+ 
