@@ -116,6 +116,19 @@
   }
   .desc a { color: var(--accent); }
  
+  .cta {
+    display: inline-block;
+    margin-top: 18px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+    text-decoration: none;
+    padding: 9px 18px;
+    border-radius: 6px;
+  }
+  .cta:hover, .cta:focus-visible { background: var(--accent2); }
+  .card .resultat { color: var(--accent2); font-weight: 600; margin-bottom: 10px; }
+
   footer {
     padding: 24px 0 40px;
     color: var(--text-muted);
@@ -137,6 +150,7 @@
       <a href="#cv">CV</a>
       <a href="#projets">Projets</a>
     </nav>
+    <a class="cta contact" href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener" data-u="adham.baomar9" data-d="gmail.com">Échanger 20 min sur votre Active Directory →</a>
   </header>
  
   <main>
@@ -147,7 +161,7 @@
         Ingénieur Cybersécurité spécialisé Active Directory &amp; Identity Security,
         avec plus de 8 ans d'expérience sur des infrastructures IT critiques
         (Thales, défense, secteur public). Intervenu en mission de remédiation
-        AD complète en mission client : score PingCastle réduit de 100 à 20 points, remédiation
+        AD complète chez un client : score PingCastle réduit de 100 à 20 points, remédiation
         ESC1/ESC4, durcissement NTLMv1, Protected Users, RPC/Coercion.
       </p>
       <p class="desc">
@@ -158,6 +172,23 @@
       </p>
     </section>
  
+    <section id="mission">
+      <h2>Retour d'expérience</h2>
+      <div class="card">
+        <h3>Remédiation Active Directory en mission client</h3>
+        <p class="domaine">Client confidentiel · mission courte de remédiation</p>
+        <p class="resultat">Score de risque PingCastle : 100 → 20 en 16 actions documentées.</p>
+        <ul class="points">
+          <li><strong>Démarche :</strong> audit PingCastle, actions priorisées par gain de risque, chaque action documentée avec sa procédure de retour arrière.</li>
+          <li><strong>AD CS :</strong> correction des modèles vulnérables ESC1 et ESC4 (élévation de privilèges par certificat).</li>
+          <li><strong>Protocoles :</strong> LM et NTLMv1 désactivés (<code>LmCompatibilityLevel = 5</code>), Print Spooler arrêté sur les DC, durcissement RPC contre la coercition.</li>
+          <li><strong>Comptes à privilèges :</strong> Protected Users, « compte sensible, ne peut pas être délégué », Schema Admins vidé, comptes obsolètes supprimés.</li>
+          <li><strong>GPO :</strong> Hardened UNC Paths SYSVOL / NETLOGON, audit avancé Kerberos, quota de jonction machine à 0.</li>
+          <li><strong>Livrables :</strong> compte rendu RSSI et mode opératoire technique complet.</li>
+        </ul>
+      </div>
+    </section>
+
     <section id="cv">
       <h2>CV</h2>
       <p class="desc">
@@ -208,9 +239,11 @@
 <!-- Contact : adresse assemblée au clic pour la soustraire aux robots qui lisent le HTML.
      Sans JavaScript, le lien renvoie vers LinkedIn. -->
 <script>
-  document.getElementById('contact').addEventListener('click', function (e) {
-    e.preventDefault();
-    window.location.href = 'mailto:' + this.dataset.u + '\u0040' + this.dataset.d;
+  document.querySelectorAll('[data-u][data-d]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.location.href = 'mailto:' + this.dataset.u + '\u0040' + this.dataset.d;
+    });
   });
 </script>
 </body>
