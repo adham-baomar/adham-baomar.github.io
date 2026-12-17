@@ -8,9 +8,11 @@
 <meta property="og:title" content="AD-PKI — Dossier d'architecture Active Directory &amp; PKI">
 <meta property="og:description" content="Tiering T0/T1/T2, silos Kerberos, PKI AD CS à deux niveaux, catalogue ESC audité, PingCastle 20/100.">
 <meta property="og:url" content="https://adham75.github.io/ad-lab.html">
+<meta property="og:locale" content="fr_FR">
+<link rel="canonical" href="https://adham75.github.io/ad-lab.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <title>AD-PKI — Dossier d'architecture Active Directory &amp; PKI | Adham BAOMAR</title>
 <style>
-  section[id] { scroll-margin-top: 72px; }
   :root {
     --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
     --accent: #38bdf8; --accent2: #34d399; --border: #334155;
@@ -67,7 +69,7 @@
   .st-todo { color: #94a3b8; border-color: rgba(148,163,184,.45); background: rgba(148,163,184,.08); }
   .st-warn { color: #f87171; border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.10); }
   .diagram { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin: 1.2rem 0 .4rem; overflow-x: auto; }
-  .diagram .mermaid { display: flex; justify-content: center; min-width: 560px; }
+  .diagram img { display: block; margin: 0 auto; min-width: 560px; max-width: 100%; height: auto; }
   .diagram-caption { color: var(--muted); font-size: .85rem; text-align: center; margin-bottom: 1.2rem; }
   .callout { background: rgba(251,191,36,.07); border-left: 4px solid #fbbf24; border-radius: 0 8px 8px 0; padding: .9rem 1.2rem; margin: 1.2rem 0; font-size: .95rem; }
   .phases { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin: 1.2rem 0 .5rem; font-size: .78rem; font-weight: 600; }
@@ -83,7 +85,9 @@
   .lane li { margin: .4rem 0; }
   /* ===== Lisibilité : stack en tête, sommaire, accordéons ===== */
   html { scroll-behavior: smooth; }
-  h2[id] { scroll-margin-top: 4.5rem; }
+  section[id], h2[id] { scroll-margin-top: 105px; }
+  .mermaid { overflow-x: auto; max-width: 100%; }
+  .mermaid svg { max-width: none; }
   .stack-top { margin-top: 1.2rem; }
   .stack-top .stack-label { color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
   .stack-top .tags { margin-top: .5rem; }
@@ -102,21 +106,6 @@
   .fold-body > table { margin: .6rem 0 0; }
   .fold-body > .roadmap { margin: 1rem 0 0; }
   .fold-body .lane { background: var(--bg); }
-  /* Ancres : dégager le titre sous la barre de sommaire fixe */
-section[id],
-h2[id] {
-  scroll-margin-top: 105px;
-}
-
-/* Schémas Mermaid : défilement horizontal sur petit écran */
-.mermaid {
-  overflow-x: auto;
-  max-width: 100%;
-  -webkit-overflow-scrolling: touch;
-}
-.mermaid svg {
-  max-width: none;
-}
 </style>
 </head>
 <body>
@@ -239,46 +228,7 @@ h2[id] {
   </p>
  
   <div class="diagram">
-    <div class="mermaid">
-flowchart TB
-  ADMIN["Hôte d'administration Linux<br/>Tier 0 de fait · RDP / VMRC"]
-  subgraph T0["TIER 0 · T0-Silo · PolicyT0 appliquée"]
-    PAW0["PAW-T0<br/>poste d'admin privilégié"]
-    DC["DC-02 · DC-03<br/>contrôleurs de domaine"]
-    CA["SUBCA-01 · SUBCA-02<br/>AC émettrices"]
-    PKISVC["PKI-SVC<br/>CDP / AIA · OCSP"]
-  end
-  subgraph T1["TIER 1 · T1-Silo · PolicyT1 appliquée"]
-    PAW1["PAW-T1<br/>poste d'admin T1"]
-    SRV1["Serveurs métier<br/>hors périmètre actuel"]
-  end
-  subgraph T2["TIER 2 · T2-Silo · PolicyT2"]
-    PC2["PC-T2<br/>poste utilisateur"]
-    TOOL["TOOL-T2<br/>outillage d'audit, lecture seule"]
-  end
-  ADMIN -- "1 · RDP, compte d'accès sans privilège" --> PAW0
-  PAW0 -- "2 · runas adm-t0<br/>TGT AES-256 · FAST · 2 h" --> DC
-  PAW0 -- "administration" --> CA
-  PAW1 -. "adm-t1" .-> SRV1
-  PC2 -- "Kerberos · LDAPS · auto-inscription" --> DC
-  PC2 -- "HTTP CRL / OCSP" --> PKISVC
-  PC2 --x|"logon admin T0 / T1 : TGT refusé par le KDC"| DC
-  PAW1 --x|"RDP vers DC refusé"| DC
-  classDef t0 fill:#1e293b,stroke:#38bdf8,color:#e2e8f0
-  classDef t1 fill:#1e293b,stroke:#a78bfa,color:#e2e8f0
-  classDef t2 fill:#1e293b,stroke:#34d399,color:#e2e8f0
-  classDef ext fill:#1e293b,stroke:#fbbf24,color:#e2e8f0,stroke-dasharray:5 4
-  class PAW0,DC,CA,PKISVC t0
-  class PAW1,SRV1 t1
-  class PC2,TOOL t2
-  class ADMIN ext
-  style T0 fill:#16213b,stroke:#38bdf8,stroke-dasharray:6 4
-  style T1 fill:#16213b,stroke:#a78bfa,stroke-dasharray:6 4
-  style T2 fill:#16213b,stroke:#34d399,stroke-dasharray:6 4
-  linkStyle 0,1,2 stroke:#38bdf8,stroke-width:1.8px
-  linkStyle 4,5 stroke:#34d399,stroke-width:1.6px
-  linkStyle 6,7 stroke:#f87171,stroke-width:1.8px,stroke-dasharray:6 4
-    </div>
+    <img src="img/schema-tiering.svg" alt="Schéma du modèle de Tiering : Tier 0, Tier 1 et Tier 2, chemins d'administration autorisés et refus imposés par le KDC" width="1015" height="800" loading="lazy">
   </div>
   <div class="diagram-caption">Modèle de Tiering : chemins d'administration autorisés (bleu), flux de service T2 (vert), refus imposés par le KDC (rouge).</div>
  
@@ -355,60 +305,7 @@ flowchart TB
     d'administration ne pourraient plus atteindre le Tier 0 depuis un autre segment.
   </p>
   <div class="diagram">
-    <div class="mermaid">
-flowchart TB
-  HOST["Hôte d'administration"]
-  subgraph Z0["VLAN T0 cible · identité et PKI"]
-    PAW0["PAW-T0"]
-    DCS["DC-02 · DC-03"]
-    CAS["SUBCA-01 · SUBCA-02"]
-    PKISVC["PKI-SVC<br/>CDP / AIA / OCSP"]
-  end
-  subgraph MGMT["VLAN gestion vSphere cible"]
-    VC["vCenter · ESXi<br/>mode lockdown"]
-  end
-  subgraph Z1["VLAN T1 cible"]
-    PAW1["PAW-T1"]
-  end
-  subgraph Z2["VLAN T2 cible · postes"]
-    PC2["PC-T2 · TOOL-T2"]
-  end
-  FW{{"Pare-feu inter-tiers cible<br/>refus par défaut"}}
-  LOG[("Collecte d'audit")]
-  ROOT["ROOTCA<br/>aucune carte réseau"]
- 
-  HOST -- "RDP vers PAW-T0 uniquement" --> PAW0
-  PAW0 -- "RDP · WinRM · RPC admin" --> DCS
-  PAW0 -- "RDP · WinRM" --> CAS
-  PAW0 -- "gestion HTTPS" --> VC
-  PC2 --> FW
-  PAW1 --> FW
-  FW -- "Kerberos 88 · LDAP/LDAPS 389/636<br/>DNS 53 · SMB 445 SYSVOL" --> DCS
-  FW -- "HTTP 80 · CRL / AIA / OCSP" --> PKISVC
-  FW --x|"RDP · WinRM · RPC depuis T1 / T2 : refusé"| CAS
-  DCS -. "export sortant unidirectionnel" .-> LOG
-  ROOT -. "transfert manuel hors ligne<br/>CSR · certificats · CRL" .- CAS
-  classDef node0 fill:#1e293b,stroke:#38bdf8,color:#e2e8f0
-  classDef node1 fill:#1e293b,stroke:#a78bfa,color:#e2e8f0
-  classDef node2 fill:#1e293b,stroke:#34d399,color:#e2e8f0
-  classDef fw fill:#3b1d1d,stroke:#f87171,color:#fecaca
-  classDef ext fill:#1e293b,stroke:#fbbf24,color:#e2e8f0,stroke-dasharray:5 4
-  classDef off fill:#1e293b,stroke:#f87171,color:#fca5a5,stroke-dasharray:5 4
-  class PAW0,DCS,CAS,PKISVC,VC node0
-  class PAW1 node1
-  class PC2 node2
-  class FW fw
-  class HOST,LOG ext
-  class ROOT off
-  style Z0 fill:#16213b,stroke:#38bdf8
-  style MGMT fill:#16213b,stroke:#38bdf8,stroke-dasharray:6 4
-  style Z1 fill:#16213b,stroke:#a78bfa
-  style Z2 fill:#16213b,stroke:#34d399
-  linkStyle 0,1,2,3 stroke:#38bdf8,stroke-width:1.8px
-  linkStyle 6,7 stroke:#34d399,stroke-width:1.6px
-  linkStyle 8 stroke:#f87171,stroke-width:1.8px,stroke-dasharray:6 4
-  linkStyle 9,10 stroke:#94a3b8,stroke-width:1.4px
-    </div>
+    <img src="img/schema-reseau.svg" alt="Schéma de l'architecture réseau cible : VLAN par tier, pare-feu inter-tiers en refus par défaut, flux autorisés vers le Tier 0" width="1007" height="1050" loading="lazy">
   </div>
   <div class="diagram-caption"><strong>Architecture cible, prévue en Phase P2.</strong> VLAN par tier et pare-feu inter-tiers en refus par défaut : seul le minimum de services d'infrastructure traverse vers le Tier 0.</div>
  
@@ -432,34 +329,7 @@ flowchart TB
   </p>
  
   <div class="diagram">
-    <div class="mermaid">
-flowchart TB
-  ROOT["LabCA-Root · ROOTCA<br/>AC racine HORS LIGNE<br/>RSA 4096 · SHA-512 · 2026 → 2036<br/>hors NTAuth"]
-  SUB1["SubCA-01 · AC émettrice d'entreprise<br/>RSA 2048 · → 2031<br/>KSP logiciel · CRL 2 semaines"]
-  SUB2["SubCA-02 · AC émettrice d'entreprise<br/>RSA 2048 · → 2031<br/>KSP logiciel · CRL 1 semaine"]
-  PKISVC["PKI-SVC · pki.lab.local<br/>publication CDP / AIA HTTP<br/>répondeur OCSP"]
-  CERTS["Certificats émis · 13 modèles publiés<br/>LDAPS des DC · machines T2 · signature OCSP"]
-  CLIENTS["DC, serveurs et postes<br/>contrôle de révocation"]
-  ROOT -. "signature hors ligne" .-> SUB1
-  ROOT -. "signature hors ligne" .-> SUB2
-  SUB1 --> CERTS
-  SUB2 --> CERTS
-  ROOT -. "CRL racine longue durée" .-> PKISVC
-  SUB1 -- "CRL / AIA" --> PKISVC
-  SUB2 -- "CRL / AIA" --> PKISVC
-  CLIENTS -- "HTTP CRL / OCSP" --> PKISVC
-  classDef root fill:#2a1d1d,stroke:#f87171,color:#fecaca,stroke-dasharray:6 4
-  classDef ca fill:#1e293b,stroke:#38bdf8,color:#e2e8f0
-  classDef svc fill:#1e293b,stroke:#34d399,color:#e2e8f0
-  classDef leaf fill:#16213b,stroke:#475569,color:#cbd5e1
-  class ROOT root
-  class SUB1,SUB2 ca
-  class PKISVC svc
-  class CERTS,CLIENTS leaf
-  linkStyle 0,1,4 stroke:#f87171,stroke-width:1.6px
-  linkStyle 2,3 stroke:#38bdf8,stroke-width:1.6px
-  linkStyle 5,6,7 stroke:#34d399,stroke-width:1.6px
-    </div>
+    <img src="img/schema-pki.svg" alt="Schéma de la hiérarchie PKI : AC racine hors ligne, deux AC émettrices d'entreprise, publication CDP/AIA et OCSP" width="990" height="505" loading="lazy">
   </div>
   <div class="diagram-caption">Hiérarchie PKI actuelle (génération G1) : racine hors ligne, deux AC émettrices d'entreprise, publication HTTP et OCSP centralisées.</div>
  
@@ -663,31 +533,6 @@ flowchart TB
   </footer>
  
 </div>
-<!-- Mermaid.js : rendu des schémas (thème aligné sur la charte) -->
-<script type="module">
-  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.esm.min.mjs';
-  mermaid.initialize({
-    startOnLoad: true,
-    theme: 'base',
-    securityLevel: 'strict',
-    fontFamily: '-apple-system, "Segoe UI", Roboto, Arial, sans-serif',
-    themeVariables: {
-      darkMode: true,
-      background: '#1e293b',
-      primaryColor: '#1e293b',
-      primaryTextColor: '#e2e8f0',
-      primaryBorderColor: '#475569',
-      lineColor: '#94a3b8',
-      textColor: '#e2e8f0',
-      clusterBkg: '#16213b',
-      clusterBorder: '#334155',
-      titleColor: '#94a3b8',
-      edgeLabelBackground: '#0f172a',
-      fontSize: '13px'
-    },
-    flowchart: { curve: 'basis', htmlLabels: true, padding: 12, wrappingWidth: 280 }
-  });
-</script>
 <script>
   // Impression / PDF : déplier tous les accordéons
   window.addEventListener('beforeprint', () => document.querySelectorAll('details.fold').forEach(d => d.open = true));
