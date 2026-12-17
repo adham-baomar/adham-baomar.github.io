@@ -69,6 +69,10 @@
   .st-todo { color: #94a3b8; border-color: rgba(148,163,184,.45); background: rgba(148,163,184,.08); }
   .st-warn { color: #f87171; border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.10); }
   .diagram { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin: 1.2rem 0 .4rem; overflow-x: auto; }
+  .diagram-fig { margin: 0; }
+  a.diagram { display: block; cursor: zoom-in; }
+  a.diagram:hover, a.diagram:focus-visible { border-color: rgba(56,189,248,.45); }
+  .zoom-hint { white-space: nowrap; }
   .diagram img { display: block; margin: 0 auto; min-width: 560px; max-width: 100%; height: auto; }
   .diagram-caption { color: var(--muted); font-size: .85rem; text-align: center; margin-bottom: 1.2rem; }
   .callout { background: rgba(251,191,36,.07); border-left: 4px solid #fbbf24; border-radius: 0 8px 8px 0; padding: .9rem 1.2rem; margin: 1.2rem 0; font-size: .95rem; }
@@ -227,10 +231,12 @@
     mémoire. Ici, l'étanchéité est imposée par le KDC lui-même (silos Kerberos), et non par une simple convention.
   </p>
  
-  <div class="diagram">
-    <img src="schema-tiering.svg" alt="Schéma du modèle de Tiering : Tier 0, Tier 1 et Tier 2, chemins d'administration autorisés et refus imposés par le KDC" width="1015" height="800" loading="lazy">
-  </div>
-  <div class="diagram-caption">Modèle de Tiering : chemins d'administration autorisés (bleu), flux de service T2 (vert), refus imposés par le KDC (rouge).</div>
+  <figure class="diagram-fig">
+    <a class="diagram" href="schema-tiering.svg" target="_blank" rel="noopener" title="Ouvrir le schéma en plein écran">
+      <img src="schema-tiering.svg" alt="Schéma du modèle de Tiering : Tier 0, Tier 1 et Tier 2, chemins d'administration autorisés et refus imposés par le KDC" width="872" height="1690" loading="lazy">
+    </a>
+    <figcaption class="diagram-caption">Modèle de Tiering : état actuel, avec la légende des flux intégrée au schéma. <span class="zoom-hint">Cliquer pour agrandir.</span></figcaption>
+  </figure>
  
   <table>
     <tr><th>Tier</th><th>Comptes</th><th>Ressources</th><th>Silo &amp; politique d'authentification</th></tr>
@@ -304,10 +310,12 @@
     seconde barrière, indépendante de Kerberos : même si un identifiant était détourné, les protocoles
     d'administration ne pourraient plus atteindre le Tier 0 depuis un autre segment.
   </p>
-  <div class="diagram">
-    <img src="schema-reseau.svg" alt="Schéma de l'architecture réseau cible : VLAN par tier, pare-feu inter-tiers en refus par défaut, flux autorisés vers le Tier 0" width="1007" height="1050" loading="lazy">
-  </div>
-  <div class="diagram-caption"><strong>Architecture cible, prévue en Phase P2.</strong> VLAN par tier et pare-feu inter-tiers en refus par défaut : seul le minimum de services d'infrastructure traverse vers le Tier 0.</div>
+  <figure class="diagram-fig">
+    <a class="diagram" href="schema-reseau.svg" target="_blank" rel="noopener" title="Ouvrir le schéma en plein écran">
+      <img src="schema-reseau.svg" alt="Schéma de l'architecture réseau cible : VLAN par tier, pare-feu inter-tiers en refus par défaut, flux autorisés vers le Tier 0" width="951" height="1365" loading="lazy">
+    </a>
+    <figcaption class="diagram-caption"><strong>Architecture cible, prévue en Phase P2.</strong> VLAN par tier et pare-feu inter-tiers en refus par défaut : seul le minimum de services d'infrastructure traverse vers le Tier 0. <span class="zoom-hint">Cliquer pour agrandir.</span></figcaption>
+  </figure>
  
   <table>
     <tr><th>Source</th><th>Destination</th><th>Flux autorisés (cible)</th><th>Justification</th></tr>
@@ -328,10 +336,12 @@
     <code>NTAuth</code> et délivrent les certificats.
   </p>
  
-  <div class="diagram">
-    <img src="schema-pki.svg" alt="Schéma de la hiérarchie PKI : AC racine hors ligne, deux AC émettrices d'entreprise, publication CDP/AIA et OCSP" width="990" height="505" loading="lazy">
-  </div>
-  <div class="diagram-caption">Hiérarchie PKI actuelle (génération G1) : racine hors ligne, deux AC émettrices d'entreprise, publication HTTP et OCSP centralisées.</div>
+  <figure class="diagram-fig">
+    <a class="diagram" href="schema-pki.svg" target="_blank" rel="noopener" title="Ouvrir le schéma en plein écran">
+      <img src="schema-pki.svg" alt="Schéma de la hiérarchie PKI : AC racine hors ligne, deux AC émettrices d'entreprise, publication CDP/AIA et OCSP" width="1033" height="687" loading="lazy">
+    </a>
+    <figcaption class="diagram-caption">Hiérarchie PKI actuelle (génération G1) : racine hors ligne, deux AC émettrices d'entreprise, publication HTTP et OCSP centralisées. <span class="zoom-hint">Cliquer pour agrandir.</span></figcaption>
+  </figure>
  
   <table>
     <tr><th>Paramètre</th><th>Valeur</th></tr>
