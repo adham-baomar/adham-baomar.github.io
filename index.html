@@ -195,6 +195,30 @@
         <a class="lire en" href="ad-lab-en.html">Read full architecture writeup →</a>
       </div>
 
+      <div class="card">
+        <h3><span class="fr">Rempart — Audit Active Directory &amp; AD CS, hors ligne</span><span class="en">Rempart — Offline Active Directory &amp; AD CS Audit</span></h3>
+        <p class="domaine"><span class="fr">Outil développé en Go · v2.0.0 · lecture seule, binaire unique</span><span class="en">Built in Go · v2.0.0 · read-only, single binary</span></p>
+        <p class="intro">
+          <span class="fr">Outil d'audit de configuration AD et AD CS conçu pour les environnements air-gapped : collecte, puis analyse hors ligne d'un snapshot :</span>
+          <span class="en">AD and AD CS configuration audit tool built for air-gapped environments: collection, then offline analysis of a snapshot:</span>
+        </p>
+        <ul class="points">
+          <li><span class="fr"><strong>Règles :</strong> 124 règles YAML (<code>expr</code>) extensibles, couvrant privilèges, Kerberos, ACL, GPO, NTLM, LAPS, tiering, approbations et AD CS (ESC1–16).</span><span class="en"><strong>Rules:</strong> 124 extensible YAML rules (<code>expr</code>) covering privileges, Kerberos, ACLs, GPO, NTLM, LAPS, tiering, trusts and AD CS (ESC1–16).</span></li>
+          <li><span class="fr"><strong>Graphe d'attaque :</strong> chemins multi-sauts (RBCD, délégation, ESC1–7) et matrice de conformité ANSSI &amp; CIS WS2022/2025.</span><span class="en"><strong>Attack graph:</strong> multi-hop paths (RBCD, delegation, ESC1–7) and an ANSSI &amp; CIS WS2022/2025 compliance matrix.</span></li>
+          <li><span class="fr"><strong>Air-gapped :</strong> aucune écriture LDAP, snapshot en <code>0600</code>, rapports HTML sous CSP strict, paquet livré avec <code>SHA256SUMS</code>.</span><span class="en"><strong>Air-gapped:</strong> no LDAP writes, <code>0600</code> snapshot, HTML reports under strict CSP, package shipped with <code>SHA256SUMS</code>.</span></li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Go</span>
+          <span class="tag">Active Directory</span>
+          <span class="tag">AD CS / ESC1–16</span>
+          <span class="tag">Attack graph</span>
+          <span class="tag">ANSSI / CIS</span>
+          <span class="tag">Air-gapped</span>
+        </div>
+        <a class="lire fr" href="rempart.html">Découvrir Rempart →</a>
+        <a class="lire en" href="rempart-en.html">Discover Rempart →</a>
+      </div>
+
     </section>
 
   </main>
