@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Portfolio d'Adham BAOMAR, ingénieur cybersécurité Active Directory &amp; Identity Security : Tiering, PKI AD CS, durcissement et audit.">
+<meta name="description" content="Portfolio d'Adham BAOMAR, ingénieur cybersécurité Active Directory &amp; Identity Security : Tiering, PKI AD CS, durcissement et audit. / Cybersecurity portfolio: Active Directory &amp; Identity Security, Tiering, AD CS PKI, hardening, auditing.">
 <link rel="canonical" href="https://adham75.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:url" content="https://adham75.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:title" content="BAOMAR Adham — Portfolio cybersécurité Active Directory">
-<meta property="og:description" content="Dossier d'architecture AD-PKI : Tiering T0/T1/T2, silos Kerberos, PKI AD CS à deux niveaux, catalogue ESC audité, PingCastle 20/100.">
+<meta property="og:description" content="Dossier d'architecture AD-PKI : Tiering T0/T1/T2, silos Kerberos, PKI AD CS à deux niveaux, catalogue ESC audité, PingCastle 20/100. / AD-PKI architecture dossier: Tiering Model, Kerberos silos, two-tier AD CS PKI, PingCastle 20/100.">
 <meta property="og:image" content="https://adham75.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,7 +20,6 @@
 <title>BAOMAR Adham — Portfolio</title>
 <style>
   :root {
-    /* Charte alignée sur le dossier ad-lab.html */
     --bg: #0f172a;
     --bg-card: #1e293b;
     --border: #334155;
@@ -29,6 +29,8 @@
     --accent2: #34d399;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html[lang="fr"] .en { display: none; }
+  html[lang="en"] .fr { display: none; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background: var(--bg);
@@ -36,18 +38,18 @@
     line-height: 1.6;
   }
   .container { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
- 
-  header {
-    padding: 48px 0 24px;
-    border-bottom: 1px solid var(--border);
-  }
+
+  header { padding: 48px 0 24px; border-bottom: 1px solid var(--border); }
   header h1 { font-size: 2rem; }
   header h1 span { color: var(--accent); }
   .subtitle { color: var(--text-muted); margin-top: 6px; font-size: 1.05rem; }
- 
+
   nav { margin-top: 16px; display: flex; gap: 16px; flex-wrap: wrap; }
-  nav a {
+  nav a, nav button {
     color: var(--accent);
+    background: none;
+    font: inherit;
+    cursor: pointer;
     text-decoration: none;
     border: 1px solid var(--border);
     padding: 6px 14px;
@@ -55,195 +57,169 @@
     font-size: 0.9rem;
     transition: border-color .2s;
   }
-  nav a:hover { border-color: var(--accent); }
- 
+  nav a:hover, nav button:hover { border-color: var(--accent); }
+  nav button { color: var(--text-muted); }
+  html[lang="fr"] #lang .l-fr, html[lang="en"] #lang .l-en { color: var(--accent); font-weight: 700; }
+
   section { padding: 36px 0; border-bottom: 1px solid var(--border); }
   section:last-of-type { border-bottom: none; }
   section[id], h2[id] { scroll-margin-top: 105px; }
   h2 { font-size: 1.4rem; margin-bottom: 16px; }
   h2::before { content: "> "; color: var(--accent); }
- 
+
   p.desc { color: var(--text-muted); margin-bottom: 12px; }
- 
-  .card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 16px;
-  }
+
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 20px; margin-bottom: 16px; }
   .card h3 { font-size: 1.1rem; }
-  .card .domaine {
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    color: var(--accent);
-    font-size: 0.85rem;
-    margin: 4px 0 10px;
-  }
+  .card .domaine { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; color: var(--accent); font-size: 0.85rem; margin: 4px 0 10px; }
   .card p { color: var(--text-muted); font-size: 0.95rem; }
   .tags { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
-  .tag {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2px 10px;
-  }
-  .card .lire {
-    display: inline-block;
-    margin-top: 14px;
-    color: var(--accent);
-    text-decoration: none;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 7px 14px;
-    font-size: 0.92rem;
-    font-weight: 600;
-  }
-  .card .lire:hover {
-    border-color: var(--accent);
-  }
+  .tag { font-size: 0.75rem; color: var(--text-muted); border: 1px solid var(--border); border-radius: 12px; padding: 2px 10px; }
+  .card .lire { display: inline-block; margin-top: 14px; color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: 7px 14px; font-size: 0.92rem; font-weight: 600; }
+  .card .lire:hover { border-color: var(--accent); }
   .card .intro { margin-bottom: 10px; }
-  .card .points {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    padding-left: 20px;
-    margin-bottom: 14px;
-    line-height: 1.7;
-  }
+  .card .points { color: var(--text-muted); font-size: 0.95rem; padding-left: 20px; margin-bottom: 14px; line-height: 1.7; }
   .card .points strong { color: var(--accent2); }
-  code {
-    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-    font-size: 0.85em;
-    color: var(--accent);
-    background: rgba(56,189,248,.08);
-    padding: 1px 5px;
-    border-radius: 4px;
-  }
+  code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 0.85em; color: var(--accent); background: rgba(56,189,248,.08); padding: 1px 5px; border-radius: 4px; }
   .desc a { color: var(--accent); }
- 
-  .cta {
-    display: inline-block;
-    margin-top: 18px;
-    background: var(--accent);
-    color: var(--bg);
-    font-weight: 700;
-    text-decoration: none;
-    padding: 9px 18px;
-    border-radius: 6px;
-  }
+
+  .cta { display: inline-block; margin-top: 18px; background: var(--accent); color: var(--bg); font-weight: 700; text-decoration: none; padding: 9px 18px; border-radius: 6px; }
   .cta:hover, .cta:focus-visible { background: var(--accent2); }
   .card .resultat { color: var(--accent2); font-weight: 600; margin-bottom: 10px; }
 
-  footer {
-    padding: 24px 0 40px;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-  }
+  footer { padding: 24px 0 40px; color: var(--text-muted); font-size: 0.85rem; }
 </style>
 </head>
 <body>
 <div class="container">
- 
+
   <header>
     <h1>BAOMAR Adham<span>_</span></h1>
-    <p class="subtitle">Ingénieur Cybersécurité — Active Directory &amp; Identity Security</p>
-    <p class="subtitle">Ouvert aux postes d'Expert sécurité AD · Île-de-France</p>
+    <p class="subtitle"><span class="fr">Ingénieur Cybersécurité — Active Directory &amp; Identity Security</span><span class="en">Cybersecurity Engineer — Active Directory &amp; Identity Security</span></p>
+    <p class="subtitle"><span class="fr">Ouvert aux postes d'Expert sécurité AD · Île-de-France</span><span class="en">Open to AD Security Expert roles · Île-de-France, France</span></p>
     <nav>
       <a href="https://github.com/adham75" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener">LinkedIn</a>
       <a id="contact" href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener" data-u="adham.baomar9" data-d="gmail.com">Contact</a>
-      <a href="#cv">CV</a>
-      <a href="#projets">Projets</a>
-      <a href="index-en.html" hreflang="en" lang="en" aria-label="Switch to English" title="English version"><strong>FR</strong> | EN</a>
+      <a href="#cv"><span class="fr">CV</span><span class="en">Resume</span></a>
+      <a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a>
+      <button type="button" id="lang" aria-label="Changer de langue / Switch language"><span class="l-fr">FR</span> | <span class="l-en">EN</span></button>
     </nav>
-    <a class="cta contact" href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener" data-u="adham.baomar9" data-d="gmail.com">Échanger 20 min sur votre Active Directory →</a>
+    <a class="cta contact" href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener" data-u="adham.baomar9" data-d="gmail.com"><span class="fr">Échanger 20 min sur votre Active Directory →</span><span class="en">Let's talk 20 min about your Active Directory →</span></a>
   </header>
- 
+
   <main>
- 
+
     <section id="apropos">
-      <h2>À propos</h2>
-      <p class="desc">
+      <h2><span class="fr">À propos</span><span class="en">About</span></h2>
+      <p class="desc fr">
         Ingénieur Cybersécurité spécialisé Active Directory &amp; Identity Security,
         avec plus de 8 ans d'expérience sur des infrastructures IT critiques
         (Thales, défense, secteur public). Intervenu en mission de remédiation
         AD complète chez un client : score PingCastle réduit de 100 à 20 points, remédiation
         ESC1/ESC4, durcissement NTLMv1, Protected Users, RPC/Coercion.
       </p>
-      <p class="desc">
+      <p class="desc en">
+        Cybersecurity engineer specializing in Active Directory &amp; Identity Security,
+        with 8+ years of experience on critical IT infrastructures
+        (Thales, defense, public sector). Led a full AD remediation engagement
+        for a client: PingCastle score cut from 100 to 20, ESC1/ESC4
+        remediation, NTLMv1 hardening, Protected Users, RPC/coercion mitigation.
+      </p>
+      <p class="desc fr">
         Expertise en architecture AD avancée : Tiering Model T0/T1/T2,
         Authentication Policy Silos, Kerberos Armoring. Mon background DevOps
         (Ansible, Terraform, CI/CD) apporte une approche infrastructure-as-code
         à la sécurité. Habitué au reporting RSSI et à la documentation technique.
       </p>
+      <p class="desc en">
+        Expertise in advanced AD architecture: T0/T1/T2 Tiering Model,
+        Authentication Policy Silos, Kerberos Armoring. My DevOps background
+        (Ansible, Terraform, CI/CD) brings an infrastructure-as-code approach
+        to security. Used to CISO reporting and technical documentation.
+      </p>
     </section>
- 
+
     <section id="mission">
-      <h2>Retour d'expérience</h2>
+      <h2><span class="fr">Retour d'expérience</span><span class="en">Track Record</span></h2>
       <div class="card">
-        <h3>Remédiation Active Directory en mission client</h3>
-        <p class="domaine">Client confidentiel · mission courte de remédiation</p>
-        <p class="resultat">Score de risque PingCastle : 100 → 20 en 16 actions documentées.</p>
+        <h3><span class="fr">Remédiation Active Directory en mission client</span><span class="en">Active Directory remediation — client engagement</span></h3>
+        <p class="domaine"><span class="fr">Client confidentiel · mission courte de remédiation</span><span class="en">Confidential client · short remediation engagement</span></p>
+        <p class="resultat"><span class="fr">Score de risque PingCastle : 100 → 20 en 16 actions documentées.</span><span class="en">PingCastle risk score: 100 → 20 in 16 documented actions.</span></p>
         <ul class="points">
-          <li><strong>Démarche :</strong> audit PingCastle, actions priorisées par gain de risque, chaque action documentée avec sa procédure de retour arrière.</li>
-          <li><strong>AD CS :</strong> correction des modèles vulnérables ESC1 et ESC4 (élévation de privilèges par certificat).</li>
-          <li><strong>Protocoles :</strong> LM et NTLMv1 désactivés (<code>LmCompatibilityLevel = 5</code>), Print Spooler arrêté sur les DC, durcissement RPC contre la coercition.</li>
-          <li><strong>Comptes à privilèges :</strong> Protected Users, « compte sensible, ne peut pas être délégué », Schema Admins vidé, comptes obsolètes supprimés.</li>
-          <li><strong>GPO :</strong> Hardened UNC Paths SYSVOL / NETLOGON, audit avancé Kerberos, quota de jonction machine à 0.</li>
-          <li><strong>Livrables :</strong> compte rendu RSSI et mode opératoire technique complet.</li>
+          <li><span class="fr"><strong>Démarche :</strong> audit PingCastle, actions priorisées par gain de risque, chaque action documentée avec sa procédure de retour arrière.</span><span class="en"><strong>Approach:</strong> PingCastle audit, actions prioritized by risk reduction, each documented with its rollback procedure.</span></li>
+          <li><span class="fr"><strong>AD CS :</strong> correction des modèles vulnérables ESC1 et ESC4 (élévation de privilèges par certificat).</span><span class="en"><strong>AD CS:</strong> fixed vulnerable templates ESC1 and ESC4 (privilege escalation via certificates).</span></li>
+          <li><span class="fr"><strong>Protocoles :</strong> LM et NTLMv1 désactivés (<code>LmCompatibilityLevel = 5</code>), Print Spooler arrêté sur les DC, durcissement RPC contre la coercition.</span><span class="en"><strong>Protocols:</strong> LM and NTLMv1 disabled (<code>LmCompatibilityLevel = 5</code>), Print Spooler stopped on DCs, RPC hardening against coercion.</span></li>
+          <li><span class="fr"><strong>Comptes à privilèges :</strong> Protected Users, « compte sensible, ne peut pas être délégué », Schema Admins vidé, comptes obsolètes supprimés.</span><span class="en"><strong>Privileged accounts:</strong> Protected Users, "Account is sensitive and cannot be delegated", Schema Admins emptied, stale accounts removed.</span></li>
+          <li><span class="fr"><strong>GPO :</strong> Hardened UNC Paths SYSVOL / NETLOGON, audit avancé Kerberos, quota de jonction machine à 0.</span><span class="en"><strong>GPO:</strong> Hardened UNC Paths for SYSVOL / NETLOGON, advanced Kerberos auditing, machine account quota set to 0.</span></li>
+          <li><span class="fr"><strong>Livrables :</strong> compte rendu RSSI et mode opératoire technique complet.</span><span class="en"><strong>Deliverables:</strong> CISO executive report and full technical runbook.</span></li>
         </ul>
       </div>
     </section>
 
     <section id="cv">
-      <h2>CV</h2>
+      <h2><span class="fr">CV</span><span class="en">Resume</span></h2>
       <p class="desc">
-        Consultez mon parcours complet :
-        <a href="Adham_BAOMAR_CV_FR.html">Télécharger le CV (FR - PDF)</a> ·
-        <a href="Adham_BAOMAR_CV_EN.html" hreflang="en" lang="en">Download Resume (EN - PDF)</a>
+        <span class="fr">Consultez mon parcours complet :</span><span class="en">Browse my full background:</span>
+        <a href="Adham_BAOMAR_CV_FR.html" lang="fr">Voir le CV (FR)</a>
+        ·
+        <a href="Adham_BAOMAR_CV_EN.html" lang="en">View Resume (EN)</a>
       </p>
     </section>
- 
+
     <section id="projets">
-      <h2>Projets de lab</h2>
- 
-    <div class="card">
-      <h3>AD-PKI — Architecture de référence pour environnements air-gapped</h3>
-      <p class="domaine">Domaine interne : lab.local · 10 VM actives (VMware vSphere)</p>
-      <p class="intro">
-        Conception, audit et durcissement complet d'un socle Active Directory &amp; PKI AD CS inspiré des exigences ANSSI et secteur Défense :
-      </p>
-      <ul class="points">
-        <li><strong>Tiering &amp; Identité :</strong> Cloisonnement T0/T1/T2, Authentication Policy Silos, Kerberos FAST et accès PAW-T0 sans secret exposé.</li>
-        <li><strong>PKI AD CS :</strong> Hiérarchie à 2 niveaux (Root CA offline, 2 SubCA, OCSP), 11 vecteurs ESC contrôlés absents (ESC1–8, 11, 13, 16).</li>
-        <li><strong>Durcissement &amp; Audit :</strong> 27 GPO de sécurité, scripts PowerShell idempotents (<code>-WhatIf</code>) et score PingCastle à 20/100.</li>
-      </ul>
-      <div class="tags">
-        <span class="tag">Active Directory</span>
-        <span class="tag">PKI AD CS &amp; OCSP</span>
-        <span class="tag">Kerberos Silos / FAST</span>
-        <span class="tag">Tiering &amp; PAW</span>
-        <span class="tag">ANSSI / MITRE ATT&amp;CK</span>
-        <span class="tag">PingCastle / AD-Miner</span>
-        <span class="tag">PowerShell</span>
+      <h2><span class="fr">Projets de lab</span><span class="en">Lab Projects</span></h2>
+
+      <div class="card">
+        <h3><span class="fr">AD-PKI — Architecture de référence pour environnements air-gapped</span><span class="en">AD-PKI — Air-Gapped Reference Architecture</span></h3>
+        <p class="domaine"><span class="fr">Domaine interne : lab.local · 10 VM actives (VMware vSphere)</span><span class="en">Internal domain: lab.local · 10 active VMs (VMware vSphere)</span></p>
+        <p class="intro">
+          <span class="fr">Conception, audit et durcissement complet d'un socle Active Directory &amp; PKI AD CS inspiré des exigences ANSSI et secteur Défense :</span>
+          <span class="en">Design, audit and full hardening of an Active Directory &amp; AD CS PKI foundation based on ANSSI and Defense-sector requirements:</span>
+        </p>
+        <ul class="points">
+          <li><span class="fr"><strong>Tiering &amp; Identité :</strong> Cloisonnement T0/T1/T2, Authentication Policy Silos, Kerberos FAST et accès PAW-T0 sans secret exposé.</span><span class="en"><strong>Tiering &amp; Identity:</strong> T0/T1/T2 isolation, Authentication Policy Silos, Kerberos FAST (Armoring) and PAW-T0 access with no exposed secrets.</span></li>
+          <li><span class="fr"><strong>PKI AD CS :</strong> Hiérarchie à 2 niveaux (Root CA offline, 2 SubCA, OCSP), 11 vecteurs ESC contrôlés absents (ESC1–8, 11, 13, 16).</span><span class="en"><strong>AD CS PKI:</strong> two-tier hierarchy (offline Root CA, 2 SubCAs, OCSP), 11 ESC vectors verified absent (ESC1–8, 11, 13, 16).</span></li>
+          <li><span class="fr"><strong>Durcissement &amp; Audit :</strong> 27 GPO de sécurité, scripts PowerShell idempotents (<code>-WhatIf</code>) et score PingCastle à 20/100.</span><span class="en"><strong>Hardening &amp; Audit:</strong> 27 security GPOs, idempotent PowerShell scripts (<code>-WhatIf</code>) and a PingCastle score of 20/100.</span></li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Active Directory</span>
+          <span class="tag">PKI AD CS &amp; OCSP</span>
+          <span class="tag">Kerberos Silos / FAST</span>
+          <span class="tag">Tiering &amp; PAW</span>
+          <span class="tag">ANSSI / MITRE ATT&amp;CK</span>
+          <span class="tag">PingCastle / AD-Miner</span>
+          <span class="tag">PowerShell</span>
+        </div>
+        <a class="lire fr" href="ad-lab.html">Lire le dossier d'architecture complet →</a>
+        <a class="lire en" href="ad-lab-en.html">Read full architecture writeup →</a>
       </div>
-      <a class="lire" href="ad-lab.html">Lire le dossier d'architecture complet →</a>
-    </div>
- 
- 
- 
- 
+
     </section>
- 
+
   </main>
- 
+
   <footer>
-    &copy; BAOMAR Adham — Hébergé avec GitHub Pages · Mis à jour en décembre 2026.
+    &copy; BAOMAR Adham — <span class="fr">Hébergé avec GitHub Pages · Mis à jour en décembre 2026.</span><span class="en">Hosted on GitHub Pages · Updated December 2026.</span>
   </footer>
- 
+
 </div>
-<!-- Contact : adresse assemblée au clic pour la soustraire aux robots qui lisent le HTML.
-     Sans JavaScript, le lien renvoie vers LinkedIn. -->
+<!-- Langue : navigator.language au 1er chargement, puis choix mémorisé (localStorage). -->
+<script>
+  (function () {
+    var d = document.documentElement, k = 'lang', s = null;
+    try { s = localStorage.getItem(k); } catch (e) {}
+    function set(l, save) {
+      d.lang = l;
+      if (save) { try { localStorage.setItem(k, l); } catch (e) {} }
+    }
+    set(s || ((navigator.language || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en'), false);
+    document.getElementById('lang').addEventListener('click', function () {
+      set(d.lang === 'fr' ? 'en' : 'fr', true);
+    });
+  })();
+</script>
+<!-- Contact : adresse assemblée au clic pour la soustraire aux robots. Sans JavaScript, repli LinkedIn. -->
 <script>
   document.querySelectorAll('[data-u][data-d]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -254,4 +230,3 @@
 </script>
 </body>
 </html>
- 
