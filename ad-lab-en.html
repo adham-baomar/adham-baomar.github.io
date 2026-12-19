@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AD-PKI architecture dossier: T0/T1/T2 Tiering Model, Kerberos authentication silos, two-tier AD CS PKI, audited ESC catalogue, PingCastle 20/100.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AD-PKI — Active Directory &amp; PKI Architecture Dossier">
+<meta property="og:description" content="T0/T1/T2 Tiering Model, Kerberos authentication silos, two-tier AD CS PKI, audited ESC catalogue, PingCastle 20/100.">
+<meta property="og:image" content="https://adham75.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BAOMAR Adham — Active Directory &amp; Identity Security">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://adham75.github.io/ad-lab-en.html">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://adham75.github.io/ad-lab-en.html">
+<link rel="alternate" hreflang="fr" href="https://adham75.github.io/ad-lab.html">
+<link rel="alternate" hreflang="en" href="https://adham75.github.io/ad-lab-en.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>AD-PKI — Active Directory &amp; PKI Architecture Dossier | Adham BAOMAR</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+    --accent: #38bdf8; --accent2: #34d399; --border: #334155;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+  .kicker { color: var(--accent); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+  h1 { font-size: 2.2rem; line-height: 1.2; margin: .5rem 0 1rem; }
+  .meta { color: var(--muted); font-size: .95rem; }
+  .pitch {
+    background: var(--card); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.5rem; font-size: 1.08rem; margin: 2rem 0;
+  }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .metric { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; text-align: center; }
+  .metric .value { font-size: 1.7rem; font-weight: 700; color: var(--accent2); }
+  .metric .label { color: var(--muted); font-size: .85rem; margin-top: .25rem; }
+  h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: .75rem; letter-spacing: .06em; }
+  td:last-child { color: var(--muted); }
+  ul { padding-left: 1.3rem; }
+  li { margin: .55rem 0; }
+  li strong { color: var(--accent2); }
+  .arch-figure { margin: 1.5rem 0; }
+  .arch-figure svg { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .incidents { display: grid; gap: 1rem; }
+  .incident { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.4rem; }
+  .incident h3 { font-size: 1.02rem; color: var(--accent); margin-bottom: .4rem; }
+  .incident p { color: var(--muted); font-size: .95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .tag {
+    background: rgba(56,189,248,.12); color: var(--accent); border: 1px solid rgba(56,189,248,.35);
+    border-radius: 999px; padding: .3rem .85rem; font-size: .82rem; font-family: ui-monospace, Consolas, monospace;
+  }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .arrow { color: var(--accent2); font-weight: 700; }
+  /* ===== Dossier d'architecture AD-PKI : ajouts ===== */
+  .dat h3 { font-size: 1.05rem; color: var(--text); margin: 1.8rem 0 .6rem; }
+  .dat p { margin: .7rem 0; }
+  .dat code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; color: var(--accent); background: rgba(56,189,248,.08); padding: .05rem .3rem; border-radius: 4px; }
+  .dat .note { color: var(--muted); font-size: .88rem; font-style: italic; }
+  .st { display: inline-block; white-space: nowrap; border-radius: 999px; padding: .1rem .6rem; font-size: .75rem; font-weight: 600; border: 1px solid; }
+  .st-ok   { color: #34d399; border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.10); }
+  .st-wip  { color: #fbbf24; border-color: rgba(251,191,36,.45); background: rgba(251,191,36,.10); }
+  .st-todo { color: #94a3b8; border-color: rgba(148,163,184,.45); background: rgba(148,163,184,.08); }
+  .st-warn { color: #f87171; border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.10); }
+  .diagram { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin: 1.2rem 0 .4rem; overflow-x: auto; }
+  .diagram-fig { margin: 0; }
+  a.diagram { display: block; cursor: zoom-in; }
+  a.diagram:hover, a.diagram:focus-visible { border-color: rgba(56,189,248,.45); }
+  .zoom-hint { white-space: nowrap; }
+  .diagram img { display: block; margin: 0 auto; min-width: 560px; max-width: 100%; height: auto; }
+  .diagram-caption { color: var(--muted); font-size: .85rem; text-align: center; margin-bottom: 1.2rem; }
+  .callout { background: rgba(251,191,36,.07); border-left: 4px solid #fbbf24; border-radius: 0 8px 8px 0; padding: .9rem 1.2rem; margin: 1.2rem 0; font-size: .95rem; }
+  .phases { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin: 1.2rem 0 .5rem; font-size: .78rem; font-weight: 600; }
+  .phases div { flex: 1; padding: .65rem .5rem; text-align: center; line-height: 1.3; }
+  .phases .ph-ok   { background: rgba(52,211,153,.22); color: #34d399; }
+  .phases .ph-wip  { background: rgba(251,191,36,.18); color: #fbbf24; }
+  .phases .ph-todo { background: rgba(148,163,184,.08); color: var(--muted); border-left: 1px solid var(--border); }
+  .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+  .lane { background: var(--card); border: 1px solid var(--border); border-top: 3px solid; border-radius: 10px; padding: 1rem 1.2rem; }
+  .lane.ok { border-top-color: #34d399; } .lane.wip { border-top-color: #fbbf24; } .lane.todo { border-top-color: #94a3b8; }
+  .lane h3 { margin: 0 0 .5rem; font-size: 1rem; }
+  .lane ul { font-size: .9rem; color: var(--muted); }
+  .lane li { margin: .4rem 0; }
+  /* ===== Lisibilité : stack en tête, sommaire, accordéons ===== */
+  html { scroll-behavior: smooth; }
+  section[id], h2[id] { scroll-margin-top: 105px; }
+  .mermaid { overflow-x: auto; max-width: 100%; }
+  .mermaid svg { max-width: none; }
+  .stack-top { margin-top: 1.2rem; }
+  .stack-top .stack-label { color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .stack-top .tags { margin-top: .5rem; }
+  .toc { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 0; margin: 2rem 0 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .toc a { color: var(--muted); text-decoration: none; font-size: .82rem; font-weight: 600; padding: .3rem .75rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); }
+  .toc a:hover, .toc a:focus-visible { color: var(--accent); border-color: rgba(56,189,248,.45); }
+  details.fold { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin: 1rem 0; }
+  details.fold > summary { cursor: pointer; list-style: none; padding: .75rem 1.1rem; font-size: .92rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: .6rem; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::before { content: "▸"; color: var(--accent2); transition: transform .15s; }
+  details.fold[open] > summary::before { transform: rotate(90deg); }
+  details.fold > summary .hint { color: var(--muted); font-weight: 400; font-size: .85rem; }
+  details.fold > summary:hover { background: rgba(56,189,248,.06); border-radius: 10px; }
+  details.fold[open] > summary { border-bottom: 1px solid var(--border); }
+  .fold-body { padding: .2rem 1.1rem 1rem; overflow-x: auto; }
+  .fold-body > table { margin: .6rem 0 0; }
+  .fold-body > .roadmap { margin: 1rem 0 0; }
+  .fold-body .lane { background: var(--bg); }
+  .lang-switch { display: inline-block; margin-top: .9rem; color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: .25rem .7rem; font-size: .85rem; }
+  .lang-switch:hover, .lang-switch:focus-visible { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="kicker">Architecture dossier · Active Directory &amp; PKI security</div>
+    <h1>AD-PKI — Hardening and auditing an Active Directory and its AD CS PKI</h1>
+    <div class="meta">Adham BAOMAR &middot; Nov.–Dec. 2026 &middot; <strong>lab.local</strong> forest (anonymized data) &middot; VMware vSphere &middot; Windows Server 2022 / Windows 11 &middot; 10 active VMs</div>
+    <div class="stack-top">
+      <div class="stack-label">Stack &amp; skills</div>
+      <div class="tags">
+        <span class="tag">Active Directory</span>
+        <span class="tag">AD CS / PKI</span>
+        <span class="tag">ESC1–ESC16</span>
+        <span class="tag">Kerberos (silos, FAST)</span>
+        <span class="tag">Tiering / PAW</span>
+        <span class="tag">Security GPOs</span>
+        <span class="tag">Windows LAPS</span>
+        <span class="tag">PingCastle</span>
+        <span class="tag">AD-Miner / BloodHound</span>
+        <span class="tag">PowerShell</span>
+        <span class="tag">VMware vSphere</span>
+        <span class="tag">ANSSI</span>
+        <span class="tag">MITRE ATT&amp;CK</span>
+        <span class="tag">Incident handling</span>
+      </div>
+    </div>
+    <a class="lang-switch" href="ad-lab.html" hreflang="fr" lang="fr" aria-label="Passer en français" title="Version française">FR | <strong>EN</strong></a>
+  </header>
+
+  <main class="dat">
+
+  <div class="pitch">
+    Design a <strong>reference on-premises Active Directory + PKI architecture</strong> that can be industrialized for closed
+    environments (air-gapped, defense sector): an enforced Kerberos Tiering Model, a two-tier PKI audited against
+    the ESC attack catalogue, and <strong>every gap found in the lab handled as a real incident</strong>:
+    qualification, evidence, remediation, lessons learned.
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="value">20/100</div><div class="label">PingCastle risk score (target &lt; 10)</div></div>
+    <div class="metric"><div class="value">0</div><div class="label">Attack paths to Domain Admins from a user or a machine</div></div>
+    <div class="metric"><div class="value">11</div><div class="label">ESC vectors checked and absent (3 to verify)</div></div>
+    <div class="metric"><div class="value">27</div><div class="label">Hardening GPOs deployed</div></div>
+    <div class="metric"><div class="value">2 h</div><div class="label">T0 admin TGT: AES-256, FAST-armored, issued from the PAW only</div></div>
+  </div>
+
+  <nav class="toc" aria-label="Table of contents">
+    <a href="#exec">1 · Summary</a>
+    <a href="#tiering">2 · Tiering</a>
+    <a href="#reseau">3 · Network</a>
+    <a href="#pki">4 · PKI</a>
+    <a href="#hardening">5 · Hardening</a>
+    <a href="#roadmap">6 · Roadmap</a>
+  </nav>
+
+  <!-- ================================================================== -->
+  <h2 id="exec">1. Executive Summary &amp; objectives</h2>
+
+  <p>
+    A compromised Active Directory means a compromised information system: the directory and the PKI attached to it hold the keys
+    to every identity. This lab reproduces a single-domain forest with an enterprise AD CS PKI, then hardens it
+    following ANSSI guidance and Microsoft's Enterprise Access Model. It is designed as a
+    <strong>reproducible reference</strong> (idempotent scripts, before/after evidence, procedures with rollback)
+    for isolated sites where no fallback to the Internet is possible.
+  </p>
+
+  <h3>Security stakes</h3>
+  <ul>
+    <li><strong>Protect Tier 0</strong> (DCs, certification authorities, PAWs, hypervisor) against identity theft and lateral movement.</li>
+    <li><strong>Guarantee revocation</strong> (CRL / OCSP) in a closed environment: without available revocation, a stolen certificate remains valid.</li>
+    <li><strong>Handle gaps as real incidents</strong>: qualification, evidence preservation, remediation, lessons learned.</li>
+    <li><strong>Deliver an industrializable reference</strong> for other closed sites: scripts, requirement / evidence matrix, architecture document (DAT).</li>
+  </ul>
+
+  <h3>Scope</h3>
+  <table>
+    <tr><th>In scope</th><th>Out of scope (at this stage)</th></tr>
+    <tr>
+      <td>Single-domain forest (2016 functional levels, 0 trusts, 0 RODCs, 0 cloud tenants) · two-tier AD CS PKI · T0/T1/T2 Tiering and PAWs · administration chain · vSphere hypervisor layer</td>
+      <td>Tier 1 business servers (none deployed) · SIEM · HSM</td>
+    </tr>
+  </table>
+
+  <h3>Constraints of a closed (air-gapped) environment</h3>
+  <table>
+    <tr><th>Constraint</th><th>How the lab addresses it</th><th>Status</th></tr>
+    <tr><td>Revocation without Internet fallback</td><td>Internal HTTP CDP / AIA and OCSP responder (PKI-SVC); root CRL brought in by manual transfer</td><td><span class="st st-ok">In place</span></td></tr>
+    <tr><td>Offline root</td><td>ROOTCA has no network adapter; CSRs, certificates and CRLs exchanged by manual transfer</td><td><span class="st st-ok">In place</span></td></tr>
+    <tr><td>Time without external NTP</td><td>Single source (PDC emulator), drift &lt; 2 s; local PDC clock = lab exception, reference source to be defined</td><td><span class="st st-wip">In progress</span></td></tr>
+    <tr><td>Backup and recovery without cloud</td><td>Usable System State + CA backups (P0); forest restore tested in an isolated bubble (P1)</td><td><span class="st st-wip">In progress</span></td></tr>
+    <tr><td>Logging outside Tier 0</td><td>One-way outbound export to an audit collector (target P2 / P3)</td><td><span class="st st-todo">Upcoming</span></td></tr>
+    <tr><td>Offline patches and antivirus signatures</td><td>Not covered at this stage</td><td><span class="st st-todo">Upcoming</span></td></tr>
+  </table>
+
+  <h3>Frameworks applied</h3>
+  <table>
+    <tr><th>Framework</th><th>Use in the project</th></tr>
+    <tr><td><strong>ANSSI</strong>: secure administration of AD-based information systems, AD control points (CERT-FR), cyber hygiene, cryptographic mechanisms, logging</td><td>Tiering, privileged groups, CA cryptography, prioritization of findings</td></tr>
+    <tr><td><strong>Microsoft</strong>: Enterprise Access Model / Tiering, WS2022 Security Baselines, AD Forest Recovery, Compromise Recovery</td><td>Authentication silos, PAWs, restoration, remediation</td></tr>
+    <tr><td><strong>Microsoft AD CS</strong>: KB5014754 (strong mapping), KB5005413 (PetitPotam), ESC15 advisory</td><td>PKI hardening, ESC1–ESC16 catalogue</td></tr>
+    <tr><td><strong>Defense regulations</strong> (II 901, IGI 1300)</td><td><span class="st st-todo">Upcoming</span> applicability to be confirmed according to the sensitivity level</td></tr>
+  </table>
+
+  <h3>Threats addressed (MITRE ATT&amp;CK mapping)</h3>
+  <details class="fold">
+    <summary>View the 7 techniques covered <span class="hint">· 3 completed, 3 in progress or partial, 1 upcoming</span></summary>
+    <div class="fold-body">
+      <table>
+        <tr><th>Technique</th><th>Control implemented</th><th>Status</th></tr>
+        <tr><td>T1558.003 / .004 · Kerberoasting, AS-REP roasting</td><td>0 user accounts with an SPN, Kerberos pre-authentication everywhere</td><td><span class="st st-ok">Completed</span></td></tr>
+        <tr><td>T1078.002 · Valid domain accounts</td><td>Authentication silos, Protected Users, FAST, PAW access through an unprivileged account</td><td><span class="st st-ok">Completed</span></td></tr>
+        <tr><td>T1649 · Steal or forge authentication certificates</td><td>Audited ESC catalogue, impersonation certificates revoked</td><td><span class="st st-ok">Completed</span></td></tr>
+        <tr><td>T1557.001 · LLMNR / NBT-NS poisoning</td><td>LLMNR disabled domain-wide · NetBIOS still enabled</td><td><span class="st st-warn">Partial</span></td></tr>
+        <tr><td>T1003.006 · DCSync</td><td>Replication rights limited to standard principals · auditing to be completed</td><td><span class="st st-wip">In progress</span></td></tr>
+        <tr><td>T1187 · Forced authentication (coercion)</td><td>Print Spooler disabled on DCs · EFSRPC RPC filters to be deployed</td><td><span class="st st-wip">In progress</span></td></tr>
+        <tr><td>T1558.001 · Golden Ticket</td><td>Double <code>krbtgt</code> account rotation planned</td><td><span class="st st-todo">Upcoming</span></td></tr>
+      </table>
+      <p class="note">Indicative mapping: the project's formal ATT&amp;CK matrix is still to come.</p>
+    </div>
+  </details>
+
+  <!-- ================================================================== -->
+  <h2 id="tiering">2. Logical architecture &amp; Tiering Model</h2>
+
+  <p>
+    The Tiering Model splits the information system into three watertight trust zones. An administration secret must
+    <strong>never be exposed on a lower-tier machine</strong>: this is what prevents an attacker who has
+    compromised a user workstation from climbing up to the domain controller by harvesting in-memory credentials.
+    Here, the isolation is enforced by the KDC itself (Kerberos Authentication Policy Silos), not by a mere convention.
+  </p>
+
+  <figure class="diagram-fig">
+    <a class="diagram" href="schema-tiering.svg?v=3" target="_blank" rel="noopener" title="Open the diagram full screen">
+      <img src="schema-tiering.svg?v=3" alt="Tiering Model diagram: Tier 0, Tier 1 and Tier 2, authorized administration paths and denials enforced by the KDC" width="1100" height="650" loading="lazy">
+    </a>
+    <figcaption class="diagram-caption">Tiering Model, current state: three trust zones, authorized flows and denials enforced by the KDC. <span class="zoom-hint">Click to enlarge.</span></figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Tier</th><th>Accounts</th><th>Resources</th><th>Silo &amp; authentication policy</th></tr>
+    <tr><td><strong>T0</strong></td><td><code>adm-t0</code>, <code>brk-glass-t0</code></td><td>2 DCs, SUBCA-01/02, PKI-SVC, PAW-T0</td><td><code>T0-Silo</code> · <code>PolicyT0</code> <span class="st st-ok">Enforced</span> · TGT 120 min</td></tr>
+    <tr><td><strong>T1</strong></td><td><code>adm-t1</code></td><td>PAW-T1</td><td><code>T1-Silo</code> · <code>PolicyT1</code> <span class="st st-ok">Enforced</span> · TGT 120 min</td></tr>
+    <tr><td><strong>T2</strong></td><td><code>adm-t2</code></td><td>PC-T2</td><td><code>T2-Silo</code> · <code>PolicyT2</code> <span class="st st-wip">To be confirmed</span> denial proven (event 105)</td></tr>
+  </table>
+
+  <h3>Isolation mechanisms</h3>
+  <ul>
+    <li><strong>Authentication Policy Silos</strong> — <code>UserAllowedToAuthenticateFrom</code> condition: a T0 TGT is only issued from a device in the T0 silo. A stolen credential is unusable from a compromised workstation.</li>
+    <li><strong>Kerberos FAST (Kerberos Armoring)</strong> (<code>CbacAndArmorLevel = 3</code>) — armored Kerberos exchanges on all OUs: protects against offline cracking of pre-authentications.</li>
+    <li><strong>Protected Users + "sensitive, cannot be delegated"</strong> for T0/T1 admins — no NTLM, no DES/RC4, no delegation, no credential caching.</li>
+    <li><strong>Per-tier groups</strong> (<code>GG-ADM-T0/T1/T2</code>, <code>GG-COM-T2</code>, <code>GG-ACCES-PAW-T0</code>) and <strong>GPO logon restrictions</strong> (<code>SEC-T0/T1/T2-LOGON-RESTRICTIONS</code>, <code>SEC-T1-DENY-LOGON</code>).</li>
+    <li><strong>Per-tier OU tree</strong> (<code>ADMIN/T0</code>, <code>T1</code>, <code>T2</code> + Domain Controllers OU with dedicated GPOs): each security GPO applies only to its own trust level.</li>
+  </ul>
+
+  <h3>Tier 0 access chain</h3>
+  <table>
+    <tr><th>Step</th><th>Account</th><th>Origin</th><th>Guarantee</th></tr>
+    <tr><td>1. RDP to PAW-T0</td><td><strong>Unprivileged</strong> access account (<code>GG-ACCES-PAW-T0</code>)</td><td>Administration host</td><td>Theft of this secret only yields a user session</td></tr>
+    <tr><td>2. Elevation</td><td><code>runas</code> → <code>adm-t0</code></td><td>On the PAW (silo device)</td><td>AES-256 TGT, FAST-armored, 2 h lifetime: <code>klist</code> evidence</td></tr>
+    <tr><td>Fallback</td><td><code>brk-glass-t0</code></td><td>Console</td><td>Secret renewed, RDP profiles purged · governance decision in progress</td></tr>
+  </table>
+  <p>
+    The RDP right to the PAW is granted <strong>through a group and a dedicated GPO</strong> (<code>SEC-PAW-T0-ACCES-RDP</code>),
+    with no named-user rights at all. Cross-tier RDP denials are proven with <code>secedit</code>, <code>rsop.msc</code> and denial tests.
+  </p>
+
+  <h3>Delegation &amp; privileges</h3>
+  <ul>
+    <li><strong>Reduced elevation surface</strong> — <code>MachineAccountQuota = 0</code>, hardened <code>dSHeuristics</code> (KB5008383), no delegation outside DCs, 0 RBCD, 0 sIDHistory, 0 shadow credentials.</li>
+    <li><strong>Built-in accounts neutralized</strong> — RID 500 disabled, Operators / DnsAdmins / Key Admins groups empty.</li>
+  </ul>
+
+  <!-- ================================================================== -->
+  <h2 id="reseau">3. Network architecture &amp; flows</h2>
+
+  <div class="callout">
+    <strong>Read before the diagram:</strong> isolation between tiers is currently <strong>logical</strong>,
+    not network-based. It relies on <strong>Kerberos Authentication Policy Silos</strong> (an administration TGT is issued
+    only from a machine in the right tier) and on <strong>protocol hardening</strong> (SMB, LDAPS, NTLM).
+    T0 servers and the PAW still share the same <code>10.x.x.0/24</code> addressing plan.
+    The VLAN segmentation and inter-tier firewall presented below form the <strong>Target Architecture (Phase P2)</strong>.
+  </div>
+
+  <h3>Current isolation: logical (Kerberos + protocols)</h3>
+  <table>
+    <tr><th>Layer</th><th>Mechanism in place</th><th>Status</th></tr>
+    <tr><td>Identity</td><td><code>T0-Silo</code> / <code>T1-Silo</code> silos: the KDC refuses any administration TGT requested from outside the tier (denials proven)</td><td><span class="st st-ok">In place</span></td></tr>
+    <tr><td>Logon</td><td><code>SEC-Tx-LOGON-RESTRICTIONS</code>, <code>SEC-T1-DENY-LOGON</code> GPOs: cross-tier RDP denial</td><td><span class="st st-ok">In place</span></td></tr>
+    <tr><td>Protocols</td><td>SMB signing, LDAPS TLS 1.2, LM / NTLMv1 denied, NTLM forbidden for the T0 account</td><td><span class="st st-ok">In place</span></td></tr>
+    <tr><td>Network</td><td>Single <code>10.x.x.0/24</code> segment; only firewall GPO: <code>SEC-T2-FIREWALL</code>; no flow matrix enforced</td><td><span class="st st-warn">Not segmented</span></td></tr>
+  </table>
+
+  <h3>Protocol hardening (in place)</h3>
+  <table>
+    <tr><th>Measure</th><th>Risk mitigated</th><th>Status</th></tr>
+    <tr><td>LDAPS <strong>TLS 1.2 only</strong> on DCs (<code>SEC-DC-SCHANNEL-TLS12</code>) + LDAP server signing required</td><td>LDAP interception and relay</td><td><span class="st st-ok">Completed</span></td></tr>
+    <tr><td>SMB signing required on DCs, SMBv1 absent</td><td>NTLM relay to SMB</td><td><span class="st st-ok">Completed</span></td></tr>
+    <tr><td>LM / NTLMv1 denied on DCs (<code>LmCompatibilityLevel = 5</code>), T0 NTLM auditing</td><td>Cracking and relay of weak hashes</td><td><span class="st st-ok">Completed</span></td></tr>
+    <tr><td>LLMNR disabled domain-wide</td><td>Name-resolution poisoning (T1557.001)</td><td><span class="st st-ok">Completed</span></td></tr>
+    <tr><td>Print Spooler disabled on DCs</td><td>Authentication coercion (T1187)</td><td><span class="st st-ok">Completed</span></td></tr>
+    <tr><td>T0 account NTLM <strong>denied</strong> even from a T0 server (event 101 logged)</td><td>Pass-the-Hash on a privileged account</td><td><span class="st st-ok">Completed</span></td></tr>
+    <tr><td>SMB signing on all members, LDAP channel binding, RPC filters (EFSRPC, MS-DFSNM)</td><td>Residual relay and coercion</td><td><span class="st st-todo">Upcoming</span></td></tr>
+  </table>
+
+  <h3>Target architecture: VLAN segmentation &amp; inter-tier firewall <span class="st st-todo">Target Architecture (Phase P2)</span></h3>
+  <p>
+    The diagram below describes the intended network architecture, <strong>not the current state</strong>. It will add a
+    second barrier, independent of Kerberos: even if a credential were hijacked, administration protocols
+    could no longer reach Tier 0 from another segment.
+  </p>
+  <figure class="diagram-fig">
+    <a class="diagram" href="schema-reseau.svg?v=3" target="_blank" rel="noopener" title="Open the diagram full screen">
+      <img src="schema-reseau.svg?v=3" alt="Target network architecture diagram: one VLAN per tier, default-deny inter-tier firewall, allowed flows to Tier 0" width="1100" height="760" loading="lazy">
+    </a>
+    <figcaption class="diagram-caption"><strong>Target architecture, planned for Phase P2.</strong> One VLAN per tier and a default-deny inter-tier firewall: only the minimum of infrastructure services crosses into Tier 0. <span class="zoom-hint">Click to enlarge.</span></figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Source</th><th>Destination</th><th>Allowed flows (target)</th><th>Rationale</th></tr>
+    <tr><td>T1 / T2</td><td>Tier 0</td><td>Kerberos, LDAP/LDAPS, DNS, SMB SYSVOL, HTTP CDP/AIA/OCSP</td><td>Strictly necessary infrastructure services</td></tr>
+    <tr><td>PAW-T0 only</td><td>Tier 0</td><td>RDP, WinRM, administration RPC</td><td>No T0 administration outside the dedicated workstation</td></tr>
+    <tr><td>PAW-T0 only</td><td>vSphere management VLAN</td><td>HTTPS management</td><td>The hypervisor is a T0 asset</td></tr>
+    <tr><td>Tier 0</td><td>Audit collector</td><td>One-way outbound export</td><td>No inbound connection to T0</td></tr>
+    <tr><td>Any other source</td><td>Tier 0</td><td>—</td><td>Default deny</td></tr>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="pki">4. PKI infrastructure (AD CS)</h2>
+
+  <p>
+    The PKI is the second pillar of Tier 0: a CA able to issue an authentication certificate for any
+    account is equivalent to Domain Admin rights (MITRE T1649). The two-tier architecture isolates the trust anchor:
+    the <strong>root stays offline</strong> and is only used to sign the issuing CAs, which alone are published in
+    <code>NTAuth</code> and issue certificates.
+  </p>
+
+  <figure class="diagram-fig">
+    <a class="diagram" href="schema-pki.svg?v=3" target="_blank" rel="noopener" title="Open the diagram full screen">
+      <img src="schema-pki.svg?v=3" alt="PKI hierarchy diagram: offline root CA, two enterprise issuing CAs, CDP/AIA and OCSP publication" width="1100" height="672" loading="lazy">
+    </a>
+    <figcaption class="diagram-caption">Current PKI hierarchy (generation G1): offline root, two enterprise issuing CAs, centralized HTTP and OCSP publication. <span class="zoom-hint">Click to enlarge.</span></figcaption>
+  </figure>
+
+  <table>
+    <tr><th>Parameter</th><th>Value</th></tr>
+    <tr><td>Hashing</td><td>SHA-256 (issuance), SHA-512 (CA certificates)</td></tr>
+    <tr><td>Usages</td><td>DC LDAPS, T2 machine auto-enrollment, OCSP signing</td></tr>
+    <tr><td>NTAuth</td><td>SubCA-01 and SubCA-02 only (verified) <span class="st st-ok">OK</span></td></tr>
+    <tr><td>Key archival</td><td>Disabled (<code>KRAFlags = 0</code>, no agent) <span class="st st-ok">OK</span></td></tr>
+    <tr><td>Web Enrollment <code>/certsrv</code></td><td>Not exposed <span class="st st-ok">OK</span></td></tr>
+    <tr><td>Templates</td><td>13 published out of 35 existing, including 2 custom v4 templates with restricted enrollment (<code>SEC-T2-Computer-AutoEnroll</code> → <code>GG-COM-T2</code>, OCSP signing → PKI-SVC machine account)</td></tr>
+  </table>
+
+  <h3>Template security: ESC catalogue coverage</h3>
+  <details class="fold">
+    <summary>ESC1–ESC16 catalogue details <span class="hint">· ESC1–8, 11, 13, 16 absent · ESC9, 10, 15 to verify</span></summary>
+    <div class="fold-body">
+      <table>
+        <tr><th>Vector</th><th>Risk</th><th>Control</th><th>Status</th></tr>
+        <tr><td>ESC1</td><td>Requester-supplied subject + client authentication</td><td>Absent from published templates; demo template deleted from AD</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC2 / ESC3</td><td>"Any purpose" EKU, enrollment agent</td><td>No affected template published</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC4</td><td>Write ACLs on templates</td><td>35 templates checked</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC5</td><td>ACLs on PKI / NTAuth / OID containers</td><td>ACLs reviewed</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC6</td><td><code>EDITF_ATTRIBUTESUBJECTALTNAME2</code></td><td>Disabled on both CAs</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC7</td><td>ManageCA / ManageCertificates</td><td>No unprivileged account; role separation upcoming</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC8</td><td>NTLM relay to HTTP Web Enrollment</td><td>Web Enrollment not exposed</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC11</td><td>Relay to the CA's RPC interface</td><td><code>IF_ENFORCEENCRYPTICERTREQUEST</code> enabled</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC13 / ESC16</td><td>OID linked to a group · security extension disabled</td><td>No linked OID · <code>DisableExtensionList</code> empty</td><td><span class="st st-ok">Absent</span></td></tr>
+        <tr><td>ESC9 / ESC10 / ESC15</td><td>Weak mapping, EKUwu</td><td>T0 check script ready, execution scheduled</td><td><span class="st st-todo">To verify</span></td></tr>
+      </table>
+    </div>
+  </details>
+  <p class="note">Template review equivalent to Locksmith / Certipy (02/12/2026), supplemented by an audit of the CA databases (<code>certutil -view</code>, 08/12/2026).</p>
+
+  <h3>PKI incidents handled</h3>
+  <div class="incidents">
+    <div class="incident">
+      <h3>Impersonation certificates still valid</h3>
+      <p>Three certificates issued during ESC1 demonstrations (a T2 account impersonating T1/T0 identities) were still usable: the SID they contained was accepted even under strong mapping. They were revoked, with proof through CRL <em>and</em> OCSP (<code>certutil -verify -urlfetch</code>), along with three orphaned T0 authentication certificates whose origin was established.</p>
+    </div>
+    <div class="incident">
+      <h3>Remnants of a former hierarchy</h3>
+      <p>Full inventory of the AD (Certification Authorities, AIA, CDP, NTAuth, KRA) and of the DC stores: no residual trust anchor from a previous hierarchy.</p>
+    </div>
+    <div class="incident">
+      <h3>Revocation chain failure</h3>
+      <p>Root cause: an OCSP signer published on both CAs and issued by the wrong one, renewal only at end of life, VMs powered off. CRLs and OCSP signers restored, LDAPS revalidated on both DCs; renewal monitoring is in progress.</p>
+    </div>
+    <div class="incident">
+      <h3>Root key exposure: rebuild decided</h3>
+      <p>A root key file was found on an online issuing CA. As the doubt could not be lifted, the decision was made to <strong>rebuild the hierarchy (G2)</strong> rather than trust a potentially compromised root.</p>
+    </div>
+  </div>
+
+  <h3>PKI G2 target</h3>
+  <ul>
+    <li><strong>"HSM-ready" root</strong> — isolated VM with no network adapter, BitLocker + PIN, two-person ceremonies; qualified HSM for industrialization.</li>
+    <li><strong>RSA 3072/4096 issuing CAs separated by usage</strong> (Infrastructure / Identities), <code>pathLength = 0</code>, <code>RoleSeparationEnabled = 1</code>.</li>
+    <li><strong>HTTP-only CDP / AIA</strong> in certificates, harmonized CRL periods with explicit overlap.</li>
+    <li><strong>One OCSP template per CA</strong>, mid-life renewal, independent monitoring at D-3.</li>
+    <li><strong>v4 templates only</strong>, strong mapping, unpublishing of inherited v1 templates.</li>
+  </ul>
+
+  <!-- ================================================================== -->
+  <h2 id="hardening">5. Hardening &amp; audit</h2>
+
+  <h3>Accounts, passwords &amp; Windows LAPS</h3>
+  <ul>
+    <li><strong>Password policy</strong> — 14 characters minimum, complexity, history of 24, 60-day expiry, lockout after 5 attempts / 30 min, LM hashes disabled.</li>
+    <li><strong>Windows LAPS</strong> — unique local administrator password, <strong>encrypted in AD</strong>, 16 characters, 30-day rotation on T0/T1 servers and T2 workstations; T2 decryption restricted to <code>GG-ADM-T2</code>, reads audited. Neutralizes reuse of the same local password for lateral movement.</li>
+  </ul>
+
+  <h3>Privileged access management (PAM)</h3>
+  <ul>
+    <li><strong>Dedicated administration workstations</strong> per tier (PAW-T0, PAW-T1), the only points where administration TGTs are issued.</li>
+    <li><strong>Identity separation</strong> — unprivileged access account for the session, administration account used only through elevation on the PAW.</li>
+    <li><strong>Break-glass account</strong> isolated (<code>brk-glass-t0</code>), secret renewed, console use only.</li>
+    <li><strong>Next step</strong> — <em>Just-In-Time</em> administration (AD PAM feature) to remove permanent membership of Enterprise Admins / Schema Admins.</li>
+  </ul>
+
+  <h3>Hardening GPOs (27)</h3>
+  <details class="fold">
+    <summary>View the main GPOs by scope <span class="hint">· domain, domain controllers, tiers</span></summary>
+    <div class="fold-body">
+      <table>
+        <tr><th>Scope</th><th>Main GPOs</th></tr>
+        <tr><td>Domain</td><td><code>SEC-DESAC-LLMNR</code>, <code>SEC-HARDENING-POWERSHELL</code> (module logging, script block logging, transcription)</td></tr>
+        <tr><td>Domain Controllers</td><td><code>SEC-DESAC-LM-NTLMV1</code>, <code>SEC-AUDIT-DC</code>, <code>SEC-DESAC-SPOOLER</code>, <code>SEC-HARDENED-UNC-PATH-NETLOGON-SYSVOL</code>, <code>SEC-T1-DENY-LOGON</code>, <code>SEC-KERBEROS-FAST-DC/CLIENTS</code>, <code>SEC-DC-SCHANNEL-TLS12</code>, <code>SEC-AUDIT-NTLM-T0</code></td></tr>
+        <tr><td>Per tier</td><td><code>SEC-Tx-LOGON-RESTRICTIONS</code>, <code>SEC-T0/T2-ADMIN-LOCAUX</code>, <code>SEC-T2-LAPS</code>, <code>SEC-T2-FIREWALL</code>, <code>SEC-T2-HARDENING</code>, <code>SEC-T1/T2-AUDIT</code>, <code>SEC-PKI-AUTOENROLL</code>, <code>SEC-PAW-T0-ACCES-RDP</code></td></tr>
+      </table>
+    </div>
+  </details>
+
+  <h3>PowerShell tooling developed</h3>
+  <details class="fold">
+    <summary>View the 6 scripts <span class="hint">· 3 read-only audits, 2 write scripts with rollback, 1 tool</span></summary>
+    <div class="fold-body">
+      <table>
+        <tr><th>Script</th><th>Purpose</th><th>Mode</th></tr>
+        <tr><td><code>Get-ADSecurityAudit.ps1</code></td><td>LDAP + SYSVOL collection: accounts, ACLs, delegations, GPOs, Kerberos</td><td>Read-only</td></tr>
+        <tr><td><code>Audit-ADCS-T0-Checks.ps1</code></td><td>Strong mapping (ESC9/10), ESC15 patch, local admins on CAs, OCSP</td><td>Read-only</td></tr>
+        <tr><td><code>P0-04_Diag-Revocation.ps1</code></td><td>Time, local / served CRLs and signatures, LDAPS, chain, OCSP signers</td><td>Read-only</td></tr>
+        <tr><td><code>N23_Creer-GPO-PAW-RDP.ps1</code></td><td>GPO creation: RDP right, restricted group, session limits, AD + SYSVOL versioning</td><td>Validated write, documented rollback</td></tr>
+        <tr><td><code>N23_Refus-RDP-AccesPAW.ps1</code></td><td>Targeted addition of a SID to the RDP denial of the winning GPO, anti-PAW safeguard</td><td><code>Backup-GPO</code>, <code>-WhatIf</code></td></tr>
+        <tr><td><code>audit_pingcastle_xml12md.py</code></td><td>Conversion of the PingCastle XML report to Markdown</td><td>Tool</td></tr>
+      </table>
+    </div>
+  </details>
+  <p class="note">Execution rule: read-only by default; any AD / GPO / PKI write is prepared, reviewed, tested with <code>-WhatIf</code>, validated, then executed from PAW-T0, with a before / after snapshot archived.</p>
+
+  <h3>Audits performed &amp; results</h3>
+  <table>
+    <tr><th>Tool</th><th>Date</th><th>Result</th></tr>
+    <tr><td><strong>PingCastle 3.5</strong></td><td>22/11/2026</td><td>Global score <span class="arrow">20/100</span> (Privileged Accounts 20, Anomalies 16, Stale Objects 5, Trusts 0)</td></tr>
+    <tr><td><strong>AD-Miner 1.9</strong> (BloodHound-style attack graph)</td><td>01/12/2026</td><td>26 paths to DA, <strong>all structural</strong> (GPOs, OUs, empty groups): <span class="arrow">none</span> from a user or a machine</td></tr>
+    <tr><td>In-house LDAP collection (unprivileged account)</td><td>02/12/2026</td><td>17 findings qualified and prioritized</td></tr>
+    <tr><td>AD CS template review</td><td>02/12/2026</td><td>ESC1–8, 11, 13, 16 absent; 10 configuration findings</td></tr>
+    <tr><td>CA database audit (<code>certutil -view</code>)</td><td>08/12/2026</td><td>Revocations executed and proven</td></tr>
+    <tr><td>BloodHound CE, Certipy / Locksmith (T0 account), ORADAD (ANSSI), Purple Knight</td><td>—</td><td><span class="st st-todo">Upcoming</span></td></tr>
+  </table>
+
+  <h3>Known and accepted gaps</h3>
+  <table>
+    <tr><th>Gap</th><th>Treatment</th></tr>
+    <tr><td><code>adm-t0</code> permanent member of Enterprise Admins / Schema Admins</td><td>JIT through PAM (P2)</td></tr>
+    <tr><td>AD and PKI administration roles not separated</td><td>Role separation (P2)</td></tr>
+    <tr><td>v1 AD CS templates still published</td><td>Unpublishing with PKI G2 (P1)</td></tr>
+    <tr><td>CA auditing ineffective ("Certification Services" subcategory disabled)</td><td>T0 audit GPO (P1)</td></tr>
+    <tr><td>vCenter 7.0 out of general support · DCs and PAWs on evaluation edition</td><td>Upgrade and migration under licence (P2)</td></tr>
+    <tr><td><code>krbtgt</code> account never rotated</td><td>Double rotation (P1)</td></tr>
+    <tr><td>NetBIOS still enabled (LLMNR already disabled)</td><td>Disabling to be scheduled</td></tr>
+    <tr><td><code>PolicyT2</code> flagged in the 02/12 audit (denial subsequently proven by event 105)</td><td>Confirmation of the enforcement mode</td></tr>
+    <tr><td>Linux administration host de facto classified as Tier 0</td><td>Closing the legacy SSH path (P0); Windows 11 Enterprise PAW (P2)</td></tr>
+  </table>
+
+  <h3>Steering indicators</h3>
+  <table>
+    <tr><th>Indicator</th><th>Current</th><th>Target M+4</th><th>Target M+12</th></tr>
+    <tr><td>PingCastle score</td><td>20</td><td>&lt; 10</td><td>&lt; 5</td></tr>
+    <tr><td>Permanent EA / SA accounts</td><td>1</td><td>0</td><td>0 (JIT)</td></tr>
+    <tr><td>Open ESC vectors</td><td>0 confirmed, 3 unverified</td><td>0 verified</td><td>0, checked at every change</td></tr>
+    <tr><td>Forest restore tested</td><td>No</td><td>Yes (isolated bubble)</td><td>Annual exercise</td></tr>
+    <tr><td>Time without a valid CRL / OCSP</td><td>Interruptions observed</td><td>0 min</td><td>0 min, alert tested</td></tr>
+  </table>
+
+  <!-- ================================================================== -->
+  <h2 id="roadmap">6. Project progress</h2>
+  <p class="note">Status as of 17/12/2026.</p>
+
+  <div class="phases" role="img" aria-label="Project phases: foundation completed, P0 in progress, P1 to P3 upcoming">
+    <div class="ph-ok">Foundation &amp; audits<br/>Completed</div>
+    <div class="ph-wip">P0 · Critical remediations<br/>In progress</div>
+    <div class="ph-todo">P1 · PKI G2<br/>Upcoming</div>
+    <div class="ph-todo">P2 · Network &amp; PAM<br/>Upcoming</div>
+    <div class="ph-todo">P3 · Detection<br/>Upcoming</div>
+  </div>
+
+  <details class="fold">
+    <summary>Roadmap details <span class="hint">· 9 achievements, 6 workstreams in progress, P1 to P3 upcoming</span></summary>
+    <div class="fold-body">
+      <div class="roadmap">
+        <div class="lane ok">
+          <h3><span class="st st-ok">Completed</span></h3>
+          <ul>
+            <li>Tiering foundation: T0/T1 silos enforced, FAST level 3, Protected Users, encrypted LAPS, MAQ = 0</li>
+            <li>AD, AD CS, PingCastle and AD-Miner audits and P0–P3 roadmap</li>
+            <li>CRL / OCSP continuity restored and proven</li>
+            <li>Expired DC replaced, joined to the T0 silo, LDAPS validated; former DC kept as evidence</li>
+            <li>Impersonation and orphaned certificates revoked, ESC1 template deleted</li>
+            <li>No residual trust anchor from the former hierarchy</li>
+            <li>PAW access without any T0 secret on the administration host</li>
+            <li>Complete and proven cross-tier RDP denials</li>
+            <li>Time synchronization: drift &lt; 2 s, single source</li>
+          </ul>
+        </div>
+        <div class="lane wip">
+          <h3><span class="st st-wip">In progress</span></h3>
+          <ul>
+            <li>Closing the legacy SSH administration path to the PAW</li>
+            <li>Qualifying the root key exposure and an orphaned DA account</li>
+            <li>Automatic renewal of OCSP signers, D-3 monitoring</li>
+            <li>Break-glass account governance, DSRM test</li>
+            <li>Usable System State + CA backups, reference time source</li>
+            <li>Per-tier network, batch and service logon denials</li>
+          </ul>
+        </div>
+        <div class="lane todo">
+          <h3><span class="st st-todo">Upcoming</span></h3>
+          <ul>
+            <li><strong>P1</strong> — PKI G2, double <code>krbtgt</code> rotation, tested forest restore (RPO/RTO), SMB signing, channel binding, RPC filters, centralized T0 logging</li>
+            <li><strong>P2</strong> — JIT/PAM, AD/PKI role separation, Windows 11 Enterprise PAW (WDAC, Credential Guard), VLAN segmentation + per-tier firewall, vSphere hardening</li>
+            <li><strong>P3</strong> — On-premises SIEM / ITDR (WEF, Sigma, honeytokens), recovery exercises, independent audit</li>
+            <li><strong>Industrialization</strong> — "as code" reference forest (PowerShell DSC, Terraform vSphere), requirement / evidence matrix, DAT, BCP/DRP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  </main>
+
+  <footer>
+    Full documentation (operating procedures + reports with evidence) available on request.
+    <a href="index-en.html">← Back to the portfolio</a> · <a href="https://github.com/adham75" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+</div>
+<script>
+  // Print / PDF: expand all accordions
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details.fold').forEach(d => d.open = true));
+</script>
+</body>
+</html>
