@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rempart: an Active Directory and AD CS audit tool written in Go. Read-only, 124 YAML rules, attack graph, ANSSI and CIS compliance matrix, built for air-gapped environments.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rempart — Offline Active Directory &amp; AD CS Audit">
+<meta property="og:description" content="124 YAML rules, multi-hop attack graph, ANSSI and CIS compliance matrix, read-only, air-gapped.">
+<meta property="og:image" content="https://adham75.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://adham75.github.io/rempart-en.html">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://adham75.github.io/rempart-en.html">
+<link rel="alternate" hreflang="fr" href="https://adham75.github.io/rempart.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Rempart — Offline Active Directory &amp; AD CS Audit | Adham BAOMAR</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8;
+    --accent: #38bdf8; --accent2: #34d399; --border: #334155;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+  }
+  .container { max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+  .kicker { color: var(--accent); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+  h1 { font-size: 2.2rem; line-height: 1.2; margin: .5rem 0 1rem; }
+  .meta { color: var(--muted); font-size: .95rem; }
+  .pitch {
+    background: var(--card); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
+    padding: 1.2rem 1.5rem; font-size: 1.08rem; margin: 2rem 0;
+  }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .metric { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; text-align: center; }
+  .metric .value { font-size: 1.7rem; font-weight: 700; color: var(--accent2); }
+  .metric .label { color: var(--muted); font-size: .85rem; margin-top: .25rem; }
+  h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: .75rem; letter-spacing: .06em; }
+  td:last-child { color: var(--muted); }
+  ul { padding-left: 1.3rem; }
+  li { margin: .55rem 0; }
+  li strong { color: var(--accent2); }
+  .arch-figure { margin: 1.5rem 0; }
+  .arch-figure svg { width: 100%; height: auto; border-radius: 10px; display: block; }
+  .incidents { display: grid; gap: 1rem; }
+  .incident { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem 1.4rem; }
+  .incident h3 { font-size: 1.02rem; color: var(--accent); margin-bottom: .4rem; }
+  .incident p { color: var(--muted); font-size: .95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .tag {
+    background: rgba(56,189,248,.12); color: var(--accent); border: 1px solid rgba(56,189,248,.35);
+    border-radius: 999px; padding: .3rem .85rem; font-size: .82rem; font-family: ui-monospace, Consolas, monospace;
+  }
+  footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .arrow { color: var(--accent2); font-weight: 700; }
+  /* ===== Dossier d'architecture AD-PKI : ajouts ===== */
+  .dat h3 { font-size: 1.05rem; color: var(--text); margin: 1.8rem 0 .6rem; }
+  .dat p { margin: .7rem 0; }
+  .dat code { font-family: ui-monospace, Consolas, monospace; font-size: .86em; color: var(--accent); background: rgba(56,189,248,.08); padding: .05rem .3rem; border-radius: 4px; }
+  .dat .note { color: var(--muted); font-size: .88rem; font-style: italic; }
+  .st { display: inline-block; white-space: nowrap; border-radius: 999px; padding: .1rem .6rem; font-size: .75rem; font-weight: 600; border: 1px solid; }
+  .st-ok   { color: #34d399; border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.10); }
+  .st-wip  { color: #fbbf24; border-color: rgba(251,191,36,.45); background: rgba(251,191,36,.10); }
+  .st-todo { color: #94a3b8; border-color: rgba(148,163,184,.45); background: rgba(148,163,184,.08); }
+  .st-warn { color: #f87171; border-color: rgba(248,113,113,.45); background: rgba(248,113,113,.10); }
+  .diagram { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; margin: 1.2rem 0 .4rem; overflow-x: auto; }
+  .diagram-fig { margin: 0; }
+  a.diagram { display: block; cursor: zoom-in; }
+  a.diagram:hover, a.diagram:focus-visible { border-color: rgba(56,189,248,.45); }
+  .zoom-hint { white-space: nowrap; }
+  .diagram img { display: block; margin: 0 auto; min-width: 560px; max-width: 100%; height: auto; }
+  .diagram-caption { color: var(--muted); font-size: .85rem; text-align: center; margin-bottom: 1.2rem; }
+  .callout { background: rgba(251,191,36,.07); border-left: 4px solid #fbbf24; border-radius: 0 8px 8px 0; padding: .9rem 1.2rem; margin: 1.2rem 0; font-size: .95rem; }
+  .phases { display: flex; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin: 1.2rem 0 .5rem; font-size: .78rem; font-weight: 600; }
+  .phases div { flex: 1; padding: .65rem .5rem; text-align: center; line-height: 1.3; }
+  .phases .ph-ok   { background: rgba(52,211,153,.22); color: #34d399; }
+  .phases .ph-wip  { background: rgba(251,191,36,.18); color: #fbbf24; }
+  .phases .ph-todo { background: rgba(148,163,184,.08); color: var(--muted); border-left: 1px solid var(--border); }
+  .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+  .lane { background: var(--card); border: 1px solid var(--border); border-top: 3px solid; border-radius: 10px; padding: 1rem 1.2rem; }
+  .lane.ok { border-top-color: #34d399; } .lane.wip { border-top-color: #fbbf24; } .lane.todo { border-top-color: #94a3b8; }
+  .lane h3 { margin: 0 0 .5rem; font-size: 1rem; }
+  .lane ul { font-size: .9rem; color: var(--muted); }
+  .lane li { margin: .4rem 0; }
+  /* ===== Lisibilité : stack en tête, sommaire, accordéons ===== */
+  html { scroll-behavior: smooth; }
+  section[id], h2[id] { scroll-margin-top: 105px; }
+  .mermaid { overflow-x: auto; max-width: 100%; }
+  .mermaid svg { max-width: none; }
+  .stack-top { margin-top: 1.2rem; }
+  .stack-top .stack-label { color: var(--muted); font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .stack-top .tags { margin-top: .5rem; }
+  .toc { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem 0; margin: 2rem 0 0; background: var(--bg); border-bottom: 1px solid var(--border); }
+  .toc a { color: var(--muted); text-decoration: none; font-size: .82rem; font-weight: 600; padding: .3rem .75rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); }
+  .toc a:hover, .toc a:focus-visible { color: var(--accent); border-color: rgba(56,189,248,.45); }
+  details.fold { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin: 1rem 0; }
+  details.fold > summary { cursor: pointer; list-style: none; padding: .75rem 1.1rem; font-size: .92rem; font-weight: 600; color: var(--accent); display: flex; align-items: center; gap: .6rem; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::before { content: "▸"; color: var(--accent2); transition: transform .15s; }
+  details.fold[open] > summary::before { transform: rotate(90deg); }
+  details.fold > summary .hint { color: var(--muted); font-weight: 400; font-size: .85rem; }
+  details.fold > summary:hover { background: rgba(56,189,248,.06); border-radius: 10px; }
+  details.fold[open] > summary { border-bottom: 1px solid var(--border); }
+  .fold-body { padding: .2rem 1.1rem 1rem; overflow-x: auto; }
+  .fold-body > table { margin: .6rem 0 0; }
+  .fold-body > .roadmap { margin: 1rem 0 0; }
+  .fold-body .lane { background: var(--bg); }
+  /* ===== Rempart : ajouts ===== */
+  pre.code { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.1rem; overflow-x: auto; font-size: .84rem; line-height: 1.55; margin: .8rem 0; }
+  pre.code code { background: none; padding: 0; color: var(--text); font-size: inherit; }
+  .yes { color: var(--accent2); font-weight: 600; } .no { color: #fbbf24; font-weight: 600; }
+  td:first-child { white-space: normal; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="kicker">Tooling project · Active Directory &amp; AD CS audit</div>
+    <h1>Rempart — auditing Active Directory and its PKI, read-only and offline</h1>
+    <div class="meta">Adham BAOMAR &middot; v2.0.0 &middot; status report of 2026-12-19 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
+    <div class="stack-top">
+      <div class="stack-label">Stack &amp; skills</div>
+      <div class="tags">
+        <span class="tag">Go</span><span class="tag">Active Directory</span><span class="tag">AD CS / ESC1–ESC16</span>
+        <span class="tag">LDAP / SYSVOL</span><span class="tag">Attack graph</span><span class="tag">YAML rules (expr)</span>
+        <span class="tag">ANSSI</span><span class="tag">CIS WS2022 / WS2025</span><span class="tag">PowerShell</span><span class="tag">Air-gapped</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dat">
+
+  <div class="pitch">
+    An AD audit that is useful in a closed environment must be <strong>reproducible, reviewable and free of side effects</strong>.
+    Rempart separates <strong>collection</strong> (LDAP and SYSVOL, no writes) from <strong>analysis</strong>, which runs offline
+    on a snapshot with declarative YAML rules that can be read, versioned and extended.
+  </div>
+
+  <div class="metrics">
+    <div class="metric"><div class="value">124</div><div class="label">YAML rules (schema-validated)</div></div>
+    <div class="metric"><div class="value">~46 k</div><div class="label">Lines of Go</div></div>
+    <div class="metric"><div class="value">97</div><div class="label">Test files · green CI (race, govulncheck)</div></div>
+    <div class="metric"><div class="value">0</div><div class="label">LDAP writes: read-only, offline analysis</div></div>
+    <div class="metric"><div class="value">103/124</div><div class="label">Rules compliant on the lab (score 48)</div></div>
+  </div>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#archi">1 · Architecture</a>
+    <a href="#positionnement">2 · Positioning</a>
+    <a href="#regle">3 · Rule &amp; remediation</a>
+    <a href="#limites">4 · Limits</a>
+    <a href="#roadmap">5 · v2.1 roadmap</a>
+  </nav>
+
+  <h2 id="archi">1. Architecture &amp; data flow</h2>
+  <p>
+    The collector queries the directory (LDAP) and SYSVOL, then writes a <strong>JSON snapshot</strong> (atomic file, <code>0600</code>).
+    That snapshot is the only thing that crosses the boundary to the analysis host: the engine evaluates the <code>expr</code> rules,
+    builds the attack graph and produces self-contained reports. The <code>rempart_v2.0.0_airgap.zip</code> package ships with its <code>SHA256SUMS</code>.
+  </p>
+  <div class="diagram">
+    <figure class="diagram-fig">
+      <img src="schema-rempart-en.svg?v=1" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
+    </figure>
+  </div>
+  <p class="diagram-caption">Collection and analysis are separated. Active probes (coercion, ESC8) are optional.</p>
+
+  <details class="fold">
+    <summary>Coverage <span class="hint">· rule catalogue and graph</span></summary>
+    <div class="fold-body">
+      <table>
+        <tr><th>Area</th><th>Content</th></tr>
+        <tr><td>AD configuration</td><td>Privileges, Kerberos, ACLs, GPO, domain controllers, NTLM, LSA, LAPS, tiering, trusts, hybrid traces (HYB-001..004)</td></tr>
+        <tr><td>AD CS</td><td>ESC1 to ESC16 catalogue</td></tr>
+        <tr><td>Attack graph</td><td>Multi-hop paths: RBCD, delegation, ESC1–7</td></tr>
+        <tr><td>Audit &amp; logging</td><td>SACLs and event logs (AUDIT-001..007)</td></tr>
+        <tr><td>Compliance</td><td>ANSSI + CIS WS2022/2025 matrix (CSV, HTML, JSON), exceptions with expiry, diff and baseline</td></tr>
+        <tr><td>Multi-forest</td><td><code>rempart merge</code> (ENT-001..003, outside the 124-rule catalogue)</td></tr>
+      </table>
+    </div>
+  </details>
+
+  <h2 id="positionnement">2. Positioning</h2>
+  <p>
+    Rempart is not meant to replace <strong>PingCastle</strong> or <strong>Purple Knight</strong>, which are well-established tools and natural points of comparison
+    (PingCastle 3.5 was used to audit the lab: 20/100). It <strong>complements</strong> them on one specific need:
+    a reproducible configuration audit aligned with ANSSI and CIS that can run in a closed environment.
+  </p>
+  <details class="fold" open>
+    <summary>What Rempart provides, and what it does not do</summary>
+    <div class="fold-body">
+      <table>
+        <tr><th>Capability</th><th>Rempart v2.0.0</th></tr>
+        <tr><td>Decoupled collection and analysis (air-gapped)</td><td><span class="yes">Yes</span>: snapshot transferred, offline analysis, package with <code>SHA256SUMS</code></td></tr>
+        <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 124 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
+        <tr><td>ANSSI and CIS compliance</td><td><span class="yes">Yes</span>: CSV / HTML / JSON matrix, exceptions with expiry</td></tr>
+        <tr><td>Tracking over time</td><td><span class="yes">Yes</span>: <code>rempart diff</code> and baseline</td></tr>
+        <tr><td>AD CS and attack graph</td><td><span class="yes">Yes</span>: ESC1–16, multi-hop paths (ESC1–7, RBCD, delegation)</td></tr>
+        <tr><td>Real-time intrusion detection</td><td><span class="no">No</span>: out of scope, Rempart audits configuration</td></tr>
+        <tr><td>Entra ID, paths across trusts, local sessions and admins, AD backup</td><td><span class="no">Known blind spots</span> in v2.0.0 (see roadmap)</td></tr>
+      </table>
+      <p class="note">No figures are compared with other tools: this page describes what Rempart does, not what others do not.</p>
+    </div>
+  </details>
+
+  <h2 id="regle">3. Example rule and remediation</h2>
+  <div class="callout">
+    <strong>Illustrative</strong> example: the syntax is simplified for readability and does not reproduce the repository's full schema.
+    It reflects a real lab finding: a Tier 0 admin account that is a permanent member of Enterprise Admins.
+  </div>
+  <details class="fold" open>
+    <summary>YAML rule <code>RMP-PRIV-901</code> <span class="hint">· permanent member of a Tier 0 group</span></summary>
+    <div class="fold-body">
+<pre class="code"><code>id: RMP-PRIV-901
+title: Permanent member of Enterprise Admins
+category: privileges
+severity: high
+description: >
+  An enabled account is a permanent member of Enterprise Admins.
+  Membership should be temporary (JIT) and the group empty at rest.
+# expression evaluated on the snapshot, with no access to the directory
+expr: |
+  any(group("Enterprise Admins").members, {.enabled == true})
+remediation: Remove the permanent membership, then move to just-in-time access.
+references:
+  - ANSSI: secure administration of Active Directory-based information systems
+  - Microsoft: Enterprise Access Model</code></pre>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>PowerShell remediation <span class="hint">· dry run by default, explicit <code>-Apply</code></span></summary>
+    <div class="fold-body">
+<pre class="code"><code>[CmdletBinding()]
+param(
+  [Parameter(Mandatory)] [string] $Identity,   # account to remove from Enterprise Admins
+  [switch] $Apply                              # without this switch: dry run only
+)
+$group = 'Enterprise Admins'
+$member = Get-ADGroupMember -Identity $group | Where-Object SamAccountName -eq $Identity
+if (-not $member) { Write-Host "$Identity is not a member of $group: nothing to do."; return }
+
+# Snapshot before: evidence and rollback
+$backup = "before_$($group -replace ' ','_')_$(Get-Date -Format yyyyMMdd_HHmmss).csv"
+Get-ADGroupMember -Identity $group | Select-Object SamAccountName, SID | Export-Csv $backup -NoTypeInformation
+
+if ($Apply) {
+  Remove-ADGroupMember -Identity $group -Members $Identity -Confirm:$true
+  Write-Host "Removed: $Identity (backup: $backup)"
+} else {
+  Write-Host "[DRY RUN] Would remove $Identity from $group. Re-run with -Apply to execute."
+}</code></pre>
+      <p class="note">Same execution rule as in the lab: read-only by default, writes prepared, reviewed, validated, then run from PAW-T0.</p>
+    </div>
+  </details>
+
+  <h2 id="limites">4. Known limits</h2>
+  <ul>
+    <li><strong>Sensitive snapshot</strong>: it contains raw security descriptors. The <code>0600</code> mode has no effect on Windows, hence the snapshot encryption planned for v2.1.</li>
+    <li><strong>Memory</strong>: the whole snapshot is loaded in memory; streaming collection is planned.</li>
+    <li><strong>No fuzzing</strong> of the parsers so far.</li>
+    <li><strong>Active probes</strong> (coercion, ESC8): optional, they go beyond strictly passive mode.</li>
+    <li><strong>False positives to watch</strong>: ESC5 (fixed in beta.2), LAPS and audit thresholds on other languages or OS versions.</li>
+  </ul>
+
+  <h2 id="roadmap">5. Active roadmap: v2.1 in preparation</h2>
+  <div class="roadmap">
+    <div class="lane wip">
+      <h3>Robustness <span class="st st-wip">in preparation</span></h3>
+      <ul>
+        <li>Parser fuzzing and <code>gosec</code></li>
+        <li>500 k-object test</li>
+        <li>Streaming collection (no more whole snapshot in memory)</li>
+      </ul>
+    </div>
+    <div class="lane todo">
+      <h3>Coverage <span class="st st-todo">upcoming</span></h3>
+      <ul>
+        <li>Cross-trust attack graph</li>
+        <li>Local sessions and admins</li>
+        <li>ENT rules moved into the catalogue</li>
+      </ul>
+    </div>
+    <div class="lane todo">
+      <h3>Trust <span class="st st-todo">upcoming</span></h3>
+      <ul>
+        <li>Snapshot encryption</li>
+        <li>Release signing</li>
+        <li>Second lab (WS2025)</li>
+      </ul>
+    </div>
+  </div>
+
+  </main>
+
+  <footer>
+    Code and lab datasets available on request. Data anonymized.
+    <a href="index.html">← Back to portfolio</a> · <a href="ad-lab-en.html">AD-PKI writeup</a> · <a href="https://github.com/adham75" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/adham-baomar/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+</div>
+<script>
+  // Print / PDF: expand all accordions
+  window.addEventListener('beforeprint', () => document.querySelectorAll('details.fold').forEach(d => d.open = true));
+</script>
+</body>
+</html>
