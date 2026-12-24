@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Rempart: an Active Directory and AD CS audit tool written in Go. Read-only, 124 YAML rules, attack graph, ANSSI and CIS compliance matrix, built for air-gapped environments.">
+<meta name="description" content="Rempart: an Active Directory and AD CS audit tool written in Go. Read-only, 125 YAML rules, attack graph, ANSSI and CIS compliance matrix, built for air-gapped environments.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rempart — Offline Active Directory &amp; AD CS Audit">
-<meta property="og:description" content="124 YAML rules, multi-hop attack graph, ANSSI and CIS compliance matrix, read-only, air-gapped.">
+<meta property="og:description" content="125 YAML rules, multi-hop attack graph, ANSSI and CIS compliance matrix, read-only, air-gapped.">
 <meta property="og:image" content="https://adham75.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -128,7 +128,7 @@
   <header>
     <div class="kicker">Tooling project · Active Directory &amp; AD CS audit</div>
     <h1>Rempart — auditing Active Directory and its PKI, read-only and offline</h1>
-    <div class="meta">Adham BAOMAR &middot; v2.0.0 &middot; status report of 2026-12-19 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
+    <div class="meta">Adham BAOMAR &middot; v2.1.0 &middot; status report of 2026-12-23 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
     <div class="stack-top">
       <div class="stack-label">Stack &amp; skills</div>
       <div class="tags">
@@ -148,11 +148,11 @@
   </div>
 
   <div class="metrics">
-    <div class="metric"><div class="value">124</div><div class="label">YAML rules (schema-validated)</div></div>
-    <div class="metric"><div class="value">~46 k</div><div class="label">Lines of Go</div></div>
-    <div class="metric"><div class="value">97</div><div class="label">Test files · green CI (race, govulncheck)</div></div>
+    <div class="metric"><div class="value">125</div><div class="label">YAML rules, plus 5 enterprise findings</div></div>
+    <div class="metric"><div class="value">~48 k</div><div class="label">Lines of Go</div></div>
+    <div class="metric"><div class="value">104</div><div class="label">Test files · CI (race, govulncheck, gosec, fuzzing)</div></div>
     <div class="metric"><div class="value">0</div><div class="label">LDAP writes: read-only, offline analysis</div></div>
-    <div class="metric"><div class="value">103/124</div><div class="label">Rules compliant on the lab (score 48)</div></div>
+    <div class="metric"><div class="value">103/124</div><div class="label">Rules compliant on the lab (score 48, measured on v2.0.0)</div></div>
   </div>
 
   <nav class="toc" aria-label="Contents">
@@ -160,18 +160,19 @@
     <a href="#positionnement">2 · Positioning</a>
     <a href="#regle">3 · Rule &amp; remediation</a>
     <a href="#limites">4 · Limits</a>
-    <a href="#roadmap">5 · v2.1 roadmap</a>
+    <a href="#roadmap">5 · What's new in v2.1</a>
   </nav>
 
   <h2 id="archi">1. Architecture &amp; data flow</h2>
   <p>
     The collector queries the directory (LDAP) and SYSVOL, then writes a <strong>JSON snapshot</strong> (atomic file, <code>0600</code>).
     That snapshot is the only thing that crosses the boundary to the analysis host: the engine evaluates the <code>expr</code> rules,
-    builds the attack graph and produces self-contained reports. The <code>rempart_v2.0.0_airgap.zip</code> package ships with its <code>SHA256SUMS</code>.
+    builds the attack graph and produces self-contained reports. The snapshot can be encrypted (<code>rempart keygen</code>, <code>collect --encrypt-to</code>).
+    The <code>rempart_v2.1.0_airgap.zip</code> package is covered by <code>SHA256SUMS</code>, signed offline with Ed25519 (<code>SHA256SUMS.sig</code>).
   </p>
   <div class="diagram">
     <figure class="diagram-fig">
-      <img src="schema-rempart-en.svg?v=1" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
+      <img src="schema-rempart-en.svg?v=2" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
     </figure>
   </div>
   <p class="diagram-caption">Collection and analysis are separated. Active probes (coercion, ESC8) are optional.</p>
@@ -183,10 +184,10 @@
         <tr><th>Area</th><th>Content</th></tr>
         <tr><td>AD configuration</td><td>Privileges, Kerberos, ACLs, GPO, domain controllers, NTLM, LSA, LAPS, tiering, trusts, hybrid traces (HYB-001..004)</td></tr>
         <tr><td>AD CS</td><td>ESC1 to ESC16 catalogue</td></tr>
-        <tr><td>Attack graph</td><td>Multi-hop paths: RBCD, delegation, ESC1–7</td></tr>
+        <tr><td>Attack graph</td><td>Multi-hop paths: RBCD, delegation, ESC1–7, GPO-enforced local admins, paths across trusts</td></tr>
         <tr><td>Audit &amp; logging</td><td>SACLs and event logs (AUDIT-001..007)</td></tr>
         <tr><td>Compliance</td><td>ANSSI + CIS WS2022/2025 matrix (CSV, HTML, JSON), exceptions with expiry, diff and baseline</td></tr>
-        <tr><td>Multi-forest</td><td><code>rempart merge</code> (ENT-001..003, outside the 124-rule catalogue)</td></tr>
+        <tr><td>Multi-forest</td><td><code>rempart merge</code>: RMP-ENT-001 to 005, exceptions and compliance matrix</td></tr>
       </table>
     </div>
   </details>
@@ -201,14 +202,14 @@
     <summary>What Rempart provides, and what it does not do</summary>
     <div class="fold-body">
       <table>
-        <tr><th>Capability</th><th>Rempart v2.0.0</th></tr>
-        <tr><td>Decoupled collection and analysis (air-gapped)</td><td><span class="yes">Yes</span>: snapshot transferred, offline analysis, package with <code>SHA256SUMS</code></td></tr>
-        <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 124 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
+        <tr><th>Capability</th><th>Rempart v2.1.0</th></tr>
+        <tr><td>Decoupled collection and analysis (air-gapped)</td><td><span class="yes">Yes</span>: snapshot transferred (optional encryption), offline analysis, signed <code>SHA256SUMS</code></td></tr>
+        <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 125 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
         <tr><td>ANSSI and CIS compliance</td><td><span class="yes">Yes</span>: CSV / HTML / JSON matrix, exceptions with expiry</td></tr>
         <tr><td>Tracking over time</td><td><span class="yes">Yes</span>: <code>rempart diff</code> and baseline</td></tr>
-        <tr><td>AD CS and attack graph</td><td><span class="yes">Yes</span>: ESC1–16, multi-hop paths (ESC1–7, RBCD, delegation)</td></tr>
+        <tr><td>AD CS and attack graph</td><td><span class="yes">Yes</span>: ESC1–16, multi-hop paths (ESC1–7, RBCD, delegation, GPO local admins, trusts)</td></tr>
         <tr><td>Real-time intrusion detection</td><td><span class="no">No</span>: out of scope, Rempart audits configuration</td></tr>
-        <tr><td>Entra ID, paths across trusts, local sessions and admins, AD backup</td><td><span class="no">Known blind spots</span> in v2.0.0 (see roadmap)</td></tr>
+        <tr><td>Entra ID (tenant state), logon sessions, local admins set outside GPO, AD backup</td><td><span class="no">Known blind spots</span> in v2.1.0</td></tr>
       </table>
       <p class="note">No figures are compared with other tools: this page describes what Rempart does, not what others do not.</p>
     </div>
@@ -266,37 +267,35 @@ if ($Apply) {
 
   <h2 id="limites">4. Known limits</h2>
   <ul>
-    <li><strong>Sensitive snapshot</strong>: it contains raw security descriptors. The <code>0600</code> mode has no effect on Windows, hence the snapshot encryption planned for v2.1.</li>
-    <li><strong>Memory</strong>: the whole snapshot is loaded in memory; streaming collection is planned.</li>
-    <li><strong>No fuzzing</strong> of the parsers so far.</li>
+    <li><strong>Sensitive snapshot</strong>: it contains raw security descriptors. The <code>0600</code> mode has no effect on Windows, hence encryption (<code>--encrypt-to</code>), which must be turned on. Reports stay in clear text.</li>
+    <li><strong>Trusts</strong>: cross-forest paths (RMP-ENT-004 and 005) have only been tested on mock collections, never between two real forests.</li>
+    <li><strong>Entra ID</strong>: tenant state is not read.</li>
     <li><strong>Active probes</strong> (coercion, ESC8): optional, they go beyond strictly passive mode.</li>
     <li><strong>False positives to watch</strong>: ESC5 (fixed in beta.2), LAPS and audit thresholds on other languages or OS versions.</li>
   </ul>
 
-  <h2 id="roadmap">5. Active roadmap: v2.1 in preparation</h2>
+  <h2 id="roadmap">5. What's new in v2.1.0</h2>
   <div class="roadmap">
-    <div class="lane wip">
-      <h3>Robustness <span class="st st-wip">in preparation</span></h3>
+    <div class="lane ok">
+      <h3>Trust <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>Parser fuzzing and <code>gosec</code></li>
-        <li>500 k-object test</li>
-        <li>Streaming collection (no more whole snapshot in memory)</li>
+        <li>Snapshot encryption (age format, X25519 + ML-KEM-768)</li>
+        <li>Signed releases: <code>SHA256SUMS</code> signed offline with Ed25519, verification scripts for Windows and Linux</li>
       </ul>
     </div>
-    <div class="lane todo">
-      <h3>Coverage <span class="st st-todo">upcoming</span></h3>
+    <div class="lane ok">
+      <h3>Coverage <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>Cross-trust attack graph</li>
-        <li>Local sessions and admins</li>
-        <li>ENT rules moved into the catalogue</li>
+        <li>Paths across trusts and SID history</li>
+        <li>GPO-enforced local admins in the graph (RMP-ACL-024)</li>
+        <li>Enterprise findings RMP-ENT-001 to 005 in the catalogue</li>
       </ul>
     </div>
-    <div class="lane todo">
-      <h3>Trust <span class="st st-todo">upcoming</span></h3>
+    <div class="lane ok">
+      <h3>Robustness <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>Snapshot encryption</li>
-        <li>Release signing</li>
-        <li>Second lab (WS2025)</li>
+        <li>Parser fuzzing and <code>gosec</code> in CI</li>
+        <li>Streamed snapshot writing and reading: at 500,000 objects, read peak down from 7.2 to 1.9 GB</li>
       </ul>
     </div>
   </div>
