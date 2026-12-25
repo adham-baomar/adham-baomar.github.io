@@ -133,7 +133,7 @@
     <div class="stack-top">
       <div class="stack-label">Stack &amp; compétences</div>
       <div class="tags">
-        <span class="tag">Go</span><span class="tag">Active Directory</span><span class="tag">AD CS / ESC1–ESC16</span>
+        <span class="tag">Go</span><span class="tag">Active Directory</span><span class="tag">AD CS / ESC1–ESC16 (hors ESC12)</span>
         <span class="tag">LDAP / SYSVOL</span><span class="tag">Graphe d'attaque</span><span class="tag">Règles YAML (expr)</span>
         <span class="tag">ANSSI</span><span class="tag">CIS WS2022 / WS2025</span><span class="tag">PowerShell</span><span class="tag">Air-gapped</span>
       </div>
@@ -184,7 +184,7 @@
       <table>
         <tr><th>Domaine</th><th>Contenu</th></tr>
         <tr><td>Configuration AD</td><td>Privilèges, Kerberos, ACL, GPO, contrôleurs de domaine, NTLM, LSA, LAPS, tiering, approbations, traces hybrides (HYB-001..004)</td></tr>
-        <tr><td>AD CS</td><td>Catalogue ESC1 à ESC16</td></tr>
+        <tr><td>AD CS</td><td>Catalogue ESC1 à ESC16 (hors ESC12)</td></tr>
         <tr><td>Graphe d'attaque</td><td>Chemins multi-sauts : RBCD, délégation, ESC1–7, administrateurs locaux imposés par GPO, chemins à travers les approbations</td></tr>
         <tr><td>Audit &amp; journalisation</td><td>SACL et journaux (AUDIT-001..007)</td></tr>
         <tr><td>Conformité</td><td>Matrice ANSSI + CIS WS2022/2025 (CSV, HTML, JSON), exceptions avec échéance, diff et baseline</td></tr>
@@ -208,7 +208,7 @@
         <tr><td>Règles lisibles et extensibles</td><td><span class="yes">Oui</span> : 132 règles YAML, expressions <code>expr</code>, schéma validé</td></tr>
         <tr><td>Conformité ANSSI et CIS</td><td><span class="yes">Oui</span> : matrice CSV / HTML / JSON, exceptions avec échéance</td></tr>
         <tr><td>Suivi dans le temps</td><td><span class="yes">Oui</span> : <code>rempart diff</code> et baseline</td></tr>
-        <tr><td>AD CS et graphe d'attaque</td><td><span class="yes">Oui</span> : ESC1–16, chemins multi-sauts (ESC1–7, RBCD, délégation, admins locaux par GPO, approbations)</td></tr>
+        <tr><td>AD CS et graphe d'attaque</td><td><span class="yes">Oui</span> : ESC1–16 (hors ESC12), chemins multi-sauts (ESC1–7, RBCD, délégation, admins locaux par GPO, approbations)</td></tr>
         <tr><td>Traçabilité et signature des preuves</td><td><span class="yes">Oui</span> : empreintes SHA-256 dans le rapport, <code>rempart sign</code> et <code>verify</code> (Ed25519)</td></tr>
         <tr><td>Détection d'intrusion temps réel</td><td><span class="no">Non</span> : hors périmètre, Rempart audite la configuration</td></tr>
         <tr><td>Entra ID (état du locataire), sessions ouvertes, admins locaux hors GPO, sauvegarde AD</td><td><span class="no">Angles morts</span> connus en v2.2.0</td></tr>

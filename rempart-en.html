@@ -132,7 +132,7 @@
     <div class="stack-top">
       <div class="stack-label">Stack &amp; skills</div>
       <div class="tags">
-        <span class="tag">Go</span><span class="tag">Active Directory</span><span class="tag">AD CS / ESC1–ESC16</span>
+        <span class="tag">Go</span><span class="tag">Active Directory</span><span class="tag">AD CS / ESC1–ESC16 (excl. ESC12)</span>
         <span class="tag">LDAP / SYSVOL</span><span class="tag">Attack graph</span><span class="tag">YAML rules (expr)</span>
         <span class="tag">ANSSI</span><span class="tag">CIS WS2022 / WS2025</span><span class="tag">PowerShell</span><span class="tag">Air-gapped</span>
       </div>
@@ -183,7 +183,7 @@
       <table>
         <tr><th>Area</th><th>Content</th></tr>
         <tr><td>AD configuration</td><td>Privileges, Kerberos, ACLs, GPO, domain controllers, NTLM, LSA, LAPS, tiering, trusts, hybrid traces (HYB-001..004)</td></tr>
-        <tr><td>AD CS</td><td>ESC1 to ESC16 catalogue</td></tr>
+        <tr><td>AD CS</td><td>ESC1 to ESC16 catalogue (excl. ESC12)</td></tr>
         <tr><td>Attack graph</td><td>Multi-hop paths: RBCD, delegation, ESC1–7, GPO-enforced local admins, paths across trusts</td></tr>
         <tr><td>Audit &amp; logging</td><td>SACLs and event logs (AUDIT-001..007)</td></tr>
         <tr><td>Compliance</td><td>ANSSI + CIS WS2022/2025 matrix (CSV, HTML, JSON), exceptions with expiry, diff and baseline</td></tr>
@@ -207,7 +207,7 @@
         <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 132 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
         <tr><td>ANSSI and CIS compliance</td><td><span class="yes">Yes</span>: CSV / HTML / JSON matrix, exceptions with expiry</td></tr>
         <tr><td>Tracking over time</td><td><span class="yes">Yes</span>: <code>rempart diff</code> and baseline</td></tr>
-        <tr><td>AD CS and attack graph</td><td><span class="yes">Yes</span>: ESC1–16, multi-hop paths (ESC1–7, RBCD, delegation, GPO local admins, trusts)</td></tr>
+        <tr><td>AD CS and attack graph</td><td><span class="yes">Yes</span>: ESC1–16 (excl. ESC12), multi-hop paths (ESC1–7, RBCD, delegation, GPO local admins, trusts)</td></tr>
         <tr><td>Evidence traceability and signing</td><td><span class="yes">Yes</span>: SHA-256 hashes in the report, <code>rempart sign</code> and <code>verify</code> (Ed25519)</td></tr>
         <tr><td>Real-time intrusion detection</td><td><span class="no">No</span>: out of scope, Rempart audits configuration</td></tr>
         <tr><td>Entra ID (tenant state), logon sessions, local admins set outside GPO, AD backup</td><td><span class="no">Known blind spots</span> in v2.2.0</td></tr>
