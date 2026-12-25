@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Rempart: an Active Directory and AD CS audit tool written in Go. Read-only, 132 YAML rules, attack graph, ANSSI and CIS compliance matrix, built for air-gapped environments.">
+<meta name="description" content="Rempart: an Active Directory and AD CS audit tool written in Go. Read-only, 142 YAML rules, attack graph, ANSSI and CIS compliance matrix, built for air-gapped environments.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rempart — Offline Active Directory &amp; AD CS Audit">
-<meta property="og:description" content="132 YAML rules, multi-hop attack graph, ANSSI and CIS compliance matrix, read-only, air-gapped.">
+<meta property="og:description" content="142 YAML rules, multi-hop attack graph, ANSSI and CIS compliance matrix, read-only, air-gapped.">
 <meta property="og:image" content="https://adham-baomar.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -128,7 +128,7 @@
   <header>
     <div class="kicker">Tooling project · Active Directory &amp; AD CS audit</div>
     <h1>Rempart — auditing Active Directory and its PKI, read-only and offline</h1>
-    <div class="meta">Adham BAOMAR &middot; v2.2.0 &middot; status report of 2026-12-25 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
+    <div class="meta">Adham BAOMAR &middot; v2.3.0 &middot; status report of 2026-12-25 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
     <div class="stack-top">
       <div class="stack-label">Stack &amp; skills</div>
       <div class="tags">
@@ -148,11 +148,11 @@
   </div>
 
   <div class="metrics">
-    <div class="metric"><div class="value">132</div><div class="label">YAML rules, plus 5 enterprise findings</div></div>
-    <div class="metric"><div class="value">~50 k</div><div class="label">Lines of Go</div></div>
-    <div class="metric"><div class="value">108</div><div class="label">Test files · CI (race, govulncheck, gosec, fuzzing)</div></div>
+    <div class="metric"><div class="value">142</div><div class="label">YAML rules, plus 5 enterprise findings</div></div>
+    <div class="metric"><div class="value">~51 k</div><div class="label">Lines of Go</div></div>
+    <div class="metric"><div class="value">111</div><div class="label">Test files · CI (race, govulncheck, gosec, fuzzing, Samba)</div></div>
     <div class="metric"><div class="value">0</div><div class="label">LDAP writes: read-only, offline analysis</div></div>
-    <div class="metric"><div class="value">109/132</div><div class="label">Rules compliant on the lab: 19 failing, 4 not evaluated (score 48)</div></div>
+    <div class="metric"><div class="value">109/132</div><div class="label">Rules compliant on the lab: 19 failing, 4 not evaluated (score 48, measured on v2.2.0)</div></div>
   </div>
 
   <nav class="toc" aria-label="Contents">
@@ -160,7 +160,7 @@
     <a href="#positionnement">2 · Positioning</a>
     <a href="#regle">3 · Rule &amp; remediation</a>
     <a href="#limites">4 · Limits</a>
-    <a href="#roadmap">5 · What's new in v2.2</a>
+    <a href="#roadmap">5 · What's new in v2.3</a>
   </nav>
 
   <h2 id="archi">1. Architecture &amp; data flow</h2>
@@ -168,11 +168,11 @@
     The collector queries the directory (LDAP) and SYSVOL, then writes a <strong>JSON snapshot</strong> (atomic file, <code>0600</code>).
     That snapshot is the only thing that crosses the boundary to the analysis host: the engine evaluates the <code>expr</code> rules,
     builds the attack graph and produces self-contained reports. The snapshot can be encrypted (<code>rempart keygen</code>, <code>collect --encrypt-to</code>).
-    The <code>rempart_v2.2.0_airgap.zip</code> package is covered by <code>SHA256SUMS</code>, signed offline with Ed25519 (<code>SHA256SUMS.sig</code>). Each report carries the hashes of the analyzed files, and the auditor can sign the evidence (<code>rempart sign</code>).
+    The <code>rempart_v2.3.0_airgap.zip</code> package is covered by <code>SHA256SUMS</code>, signed offline with Ed25519 (<code>SHA256SUMS.sig</code>). Each report carries the hashes of the analyzed files, and the auditor can sign the evidence (<code>rempart sign</code>).
   </p>
   <div class="diagram">
     <figure class="diagram-fig">
-      <img src="schema-rempart-en.svg?v=3" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
+      <img src="schema-rempart-en.svg?v=4" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
     </figure>
   </div>
   <p class="diagram-caption">Collection and analysis are separated. Active probes (coercion, ESC8) are optional.</p>
@@ -182,7 +182,7 @@
     <div class="fold-body">
       <table>
         <tr><th>Area</th><th>Content</th></tr>
-        <tr><td>AD configuration</td><td>Privileges, Kerberos, ACLs, GPO, domain controllers, NTLM, LSA, LAPS, tiering, trusts, hybrid traces (HYB-001..004)</td></tr>
+        <tr><td>AD configuration</td><td>Privileges, Kerberos, ACLs, GPO, domain controllers, NTLM, LSA, LAPS, tiering, trusts, hybrid traces (HYB-001..004), hygiene (unsupported systems, stale accounts), directory backup, RODC, DNS</td></tr>
         <tr><td>AD CS</td><td>ESC1 to ESC16 catalogue (excl. ESC12)</td></tr>
         <tr><td>Attack graph</td><td>Multi-hop paths: RBCD, delegation, ESC1–7, GPO-enforced local admins, paths across trusts</td></tr>
         <tr><td>Audit &amp; logging</td><td>SACLs and event logs (AUDIT-001..007)</td></tr>
@@ -202,15 +202,16 @@
     <summary>What Rempart provides, and what it does not do</summary>
     <div class="fold-body">
       <table>
-        <tr><th>Capability</th><th>Rempart v2.2.0</th></tr>
+        <tr><th>Capability</th><th>Rempart v2.3.0</th></tr>
         <tr><td>Decoupled collection and analysis (air-gapped)</td><td><span class="yes">Yes</span>: snapshot transferred (optional encryption), offline analysis, signed <code>SHA256SUMS</code></td></tr>
-        <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 132 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
+        <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 142 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
         <tr><td>ANSSI and CIS compliance</td><td><span class="yes">Yes</span>: CSV / HTML / JSON matrix, exceptions with expiry</td></tr>
         <tr><td>Tracking over time</td><td><span class="yes">Yes</span>: <code>rempart diff</code> and baseline</td></tr>
         <tr><td>AD CS and attack graph</td><td><span class="yes">Yes</span>: ESC1–16 (excl. ESC12), multi-hop paths (ESC1–7, RBCD, delegation, GPO local admins, trusts)</td></tr>
         <tr><td>Evidence traceability and signing</td><td><span class="yes">Yes</span>: SHA-256 hashes in the report, <code>rempart sign</code> and <code>verify</code> (Ed25519)</td></tr>
+        <tr><td>Proof of detection</td><td><span class="yes">Yes</span>: on a disposable Samba domain, 24 rules pass before defects are created and fail after, replayed in CI</td></tr>
         <tr><td>Real-time intrusion detection</td><td><span class="no">No</span>: out of scope, Rempart audits configuration</td></tr>
-        <tr><td>Entra ID (tenant state), logon sessions, local admins set outside GPO, AD backup</td><td><span class="no">Known blind spots</span> in v2.2.0</td></tr>
+        <tr><td>Entra ID (tenant state), logon sessions, local admins set outside GPO</td><td><span class="no">Known blind spots</span> in v2.3.0</td></tr>
       </table>
       <p class="note">No figures are compared with other tools: this page describes what Rempart does, not what others do not.</p>
     </div>
@@ -272,32 +273,33 @@ if ($Apply) {
     <li><strong>Trusts</strong>: cross-forest paths (RMP-ENT-004 and 005) have only been tested on mock collections, never between two real forests.</li>
     <li><strong>Entra ID</strong>: tenant state is not read.</li>
     <li><strong>Evidence signing</strong>: a signature carries no date and does not prove that the collection was honest. No qualified timestamp or hardware key.</li>
-    <li><strong>New rules</strong>: ESC15 does not read the CA patch level, ESC14 does not check who can write <code>altSecurityIdentities</code>, and SMBv1 and WDigest read the registry on DCs only. All 7 new rules pass on the lab: their ability to flag a defect is verified by automated tests only.</li>
+    <li><strong>Samba proof</strong>: it covers 24 rules. Rules that depend on Windows (registry, GPO, AD CS) are verified by automated tests only.</li>
+    <li><strong>Rule limits</strong>: ESC15 does not read the CA patch level, ESC14 does not check who can write <code>altSecurityIdentities</code>, and Extended Security Updates (ESU) are not visible in the directory.</li>
     <li><strong>Active probes</strong> (coercion, ESC8): optional, they go beyond strictly passive mode.</li>
     <li><strong>False positives to watch</strong>: ESC5 (fixed in beta.2), LAPS and audit thresholds on other languages or OS versions.</li>
   </ul>
 
-  <h2 id="roadmap">5. What's new in v2.2.0</h2>
+  <h2 id="roadmap">5. What's new in v2.3.0</h2>
   <div class="roadmap">
     <div class="lane ok">
-      <h3>Evidence <span class="st st-ok">shipped</span></h3>
+      <h3>Hygiene <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>Traceable report: hashes of the analyzed files, rule catalogue and exceptions</li>
-        <li>Evidence signing (<code>rempart sign</code> and <code>verify</code>), compatible with <code>ssh-keygen</code></li>
+        <li>Unsupported Windows versions, enabled Guest account</li>
+        <li>Stale user and computer accounts, password visible in a description</li>
       </ul>
     </div>
     <div class="lane ok">
-      <h3>Coverage <span class="st st-ok">shipped</span></h3>
+      <h3>Infrastructure <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>ESC14 and ESC15, KDS root keys (Golden gMSA)</li>
-        <li><code>PASSWD_NOTREQD</code>, <code>dSHeuristics</code>, SMBv1 and WDigest</li>
+        <li>DC subnets, age of the last directory backup</li>
+        <li>RODC password replication, insecure dynamic DNS updates</li>
       </ul>
     </div>
     <div class="lane ok">
-      <h3>Supply chain <span class="st st-ok">shipped</span></h3>
+      <h3>Proof of detection <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>CycloneDX SBOM published with each binary and in the air-gapped archive</li>
-        <li>GitHub Actions pinned by commit hash, pinned <code>govulncheck</code>, seven fuzzing targets in CI</li>
+        <li>Disposable Samba domain where defects are created, then detected (<code>scripts/lab-samba.sh</code>)</li>
+        <li>Proof replayed in CI on every pull request</li>
       </ul>
     </div>
   </div>

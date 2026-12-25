@@ -197,13 +197,13 @@
 
       <div class="card">
         <h3><span class="fr">Rempart — Audit Active Directory &amp; AD CS, hors ligne</span><span class="en">Rempart — Offline Active Directory &amp; AD CS Audit</span></h3>
-        <p class="domaine"><span class="fr">Outil développé en Go · v2.2.0 · lecture seule, binaire unique</span><span class="en">Built in Go · v2.2.0 · read-only, single binary</span></p>
+        <p class="domaine"><span class="fr">Outil développé en Go · v2.3.0 · lecture seule, binaire unique</span><span class="en">Built in Go · v2.3.0 · read-only, single binary</span></p>
         <p class="intro">
           <span class="fr">Outil d'audit de configuration AD et AD CS conçu pour les environnements air-gapped : collecte, puis analyse hors ligne d'un snapshot :</span>
           <span class="en">AD and AD CS configuration audit tool built for air-gapped environments: collection, then offline analysis of a snapshot:</span>
         </p>
         <ul class="points">
-          <li><span class="fr"><strong>Règles :</strong> 132 règles YAML (<code>expr</code>) extensibles, couvrant privilèges, Kerberos, ACL, GPO, NTLM, LAPS, tiering, approbations et AD CS (ESC1–16, hors ESC12), plus 5 constats d'entreprise.</span><span class="en"><strong>Rules:</strong> 132 extensible YAML rules (<code>expr</code>) covering privileges, Kerberos, ACLs, GPO, NTLM, LAPS, tiering, trusts and AD CS (ESC1–16, excl. ESC12), plus 5 enterprise findings.</span></li>
+          <li><span class="fr"><strong>Règles :</strong> 142 règles YAML (<code>expr</code>) extensibles, couvrant privilèges, Kerberos, ACL, GPO, NTLM, LAPS, tiering, approbations et AD CS (ESC1–16, hors ESC12), plus 5 constats d'entreprise. Détection prouvée en CI sur un domaine Samba jetable.</span><span class="en"><strong>Rules:</strong> 142 extensible YAML rules (<code>expr</code>) covering privileges, Kerberos, ACLs, GPO, NTLM, LAPS, tiering, trusts and AD CS (ESC1–16, excl. ESC12), plus 5 enterprise findings. Detection proven in CI on a disposable Samba domain.</span></li>
           <li><span class="fr"><strong>Graphe d'attaque :</strong> chemins multi-sauts (RBCD, délégation, ESC1–7, administrateurs locaux imposés par GPO), chemins à travers les approbations, matrice ANSSI &amp; CIS WS2022/2025 et preuves signées.</span><span class="en"><strong>Attack graph:</strong> multi-hop paths (RBCD, delegation, ESC1–7, GPO-enforced local admins), cross-trust paths, an ANSSI &amp; CIS WS2022/2025 matrix and signed evidence.</span></li>
           <li><span class="fr"><strong>Air-gapped :</strong> aucune écriture LDAP, snapshot en <code>0600</code> chiffrable (X25519 + ML-KEM-768), rapports HTML sous CSP strict, releases signées (Ed25519) avec SBOM.</span><span class="en"><strong>Air-gapped:</strong> no LDAP writes, <code>0600</code> snapshot with optional encryption (X25519 + ML-KEM-768), HTML reports under strict CSP, signed releases (Ed25519) with SBOM.</span></li>
         </ul>
