@@ -153,7 +153,7 @@
     <div class="metric"><div class="value">~50 k</div><div class="label">Lignes de Go</div></div>
     <div class="metric"><div class="value">108</div><div class="label">Fichiers de test · CI (race, govulncheck, gosec, fuzzing)</div></div>
     <div class="metric"><div class="value">0</div><div class="label">Écriture LDAP : lecture seule, analyse hors ligne</div></div>
-    <div class="metric"><div class="value">103/124</div><div class="label">Règles conformes sur le lab (score 48, mesuré en v2.0.0)</div></div>
+    <div class="metric"><div class="value">109/132</div><div class="label">Règles conformes sur le lab : 19 en défaut, 4 non évaluées (score 48)</div></div>
   </div>
 
   <nav class="toc" aria-label="Sommaire">
@@ -273,7 +273,7 @@ if ($Apply) {
     <li><strong>Approbations</strong> : les chemins inter-forêts (RMP-ENT-004 et 005) n'ont été testés que sur des collectes factices, jamais entre deux forêts réelles.</li>
     <li><strong>Entra ID</strong> : l'état du locataire n'est pas lu.</li>
     <li><strong>Signature des preuves</strong> : elle ne porte pas de date et ne prouve pas que la collecte était honnête. Pas d'horodatage qualifié ni de clé matérielle.</li>
-    <li><strong>Nouvelles règles</strong> : ESC15 ne lit pas le niveau de correctif des autorités, ESC14 ne vérifie pas qui peut écrire <code>altSecurityIdentities</code>, SMBv1 et WDigest ne lisent le registre que sur les DC.</li>
+    <li><strong>Nouvelles règles</strong> : ESC15 ne lit pas le niveau de correctif des autorités, ESC14 ne vérifie pas qui peut écrire <code>altSecurityIdentities</code>, SMBv1 et WDigest ne lisent le registre que sur les DC. Les 7 nouvelles règles sont conformes sur le lab : leur détection d'un défaut n'est vérifiée que par les tests automatiques.</li>
     <li><strong>Sondes actives</strong> (coercition, ESC8) : optionnelles, elles sortent du mode strictement passif.</li>
     <li><strong>Faux positifs à surveiller</strong> : ESC5 (corrigé en beta.2), seuils LAPS et audit sur d'autres langues ou OS.</li>
   </ul>
