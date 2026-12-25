@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Rempart : outil d'audit Active Directory et AD CS en Go, lecture seule, 125 règles YAML, graphe d'attaque, matrice ANSSI et CIS, conçu pour les environnements air-gapped.">
+<meta name="description" content="Rempart : outil d'audit Active Directory et AD CS en Go, lecture seule, 132 règles YAML, graphe d'attaque, matrice ANSSI et CIS, conçu pour les environnements air-gapped.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rempart — Audit Active Directory &amp; AD CS hors ligne">
-<meta property="og:description" content="125 règles YAML, graphe d'attaque multi-sauts, matrice de conformité ANSSI et CIS, lecture seule, air-gapped.">
+<meta property="og:description" content="132 règles YAML, graphe d'attaque multi-sauts, matrice de conformité ANSSI et CIS, lecture seule, air-gapped.">
 <meta property="og:image" content="https://adham-baomar.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -129,7 +129,7 @@
   <header>
     <div class="kicker">Projet d'outillage · Audit Active Directory &amp; AD CS</div>
     <h1>Rempart — auditer un Active Directory et sa PKI, en lecture seule et hors ligne</h1>
-    <div class="meta">Adham BAOMAR &middot; v2.1.0 &middot; bilan du 23/12/2026 &middot; développé en Go &middot; données de démonstration issues du lab <strong>lab.local</strong> (anonymisé)</div>
+    <div class="meta">Adham BAOMAR &middot; v2.2.0 &middot; bilan du 25/12/2026 &middot; développé en Go &middot; données de démonstration issues du lab <strong>lab.local</strong> (anonymisé)</div>
     <div class="stack-top">
       <div class="stack-label">Stack &amp; compétences</div>
       <div class="tags">
@@ -149,9 +149,9 @@
   </div>
 
   <div class="metrics">
-    <div class="metric"><div class="value">125</div><div class="label">Règles YAML, plus 5 constats d'entreprise</div></div>
-    <div class="metric"><div class="value">~48 k</div><div class="label">Lignes de Go</div></div>
-    <div class="metric"><div class="value">104</div><div class="label">Fichiers de test · CI (race, govulncheck, gosec, fuzzing)</div></div>
+    <div class="metric"><div class="value">132</div><div class="label">Règles YAML, plus 5 constats d'entreprise</div></div>
+    <div class="metric"><div class="value">~50 k</div><div class="label">Lignes de Go</div></div>
+    <div class="metric"><div class="value">108</div><div class="label">Fichiers de test · CI (race, govulncheck, gosec, fuzzing)</div></div>
     <div class="metric"><div class="value">0</div><div class="label">Écriture LDAP : lecture seule, analyse hors ligne</div></div>
     <div class="metric"><div class="value">103/124</div><div class="label">Règles conformes sur le lab (score 48, mesuré en v2.0.0)</div></div>
   </div>
@@ -161,7 +161,7 @@
     <a href="#positionnement">2 · Positionnement</a>
     <a href="#regle">3 · Règle &amp; remédiation</a>
     <a href="#limites">4 · Limites</a>
-    <a href="#roadmap">5 · Nouveautés v2.1</a>
+    <a href="#roadmap">5 · Nouveautés v2.2</a>
   </nav>
 
   <h2 id="archi">1. Architecture &amp; flux</h2>
@@ -169,11 +169,11 @@
     La collecte interroge l'annuaire (LDAP) et SYSVOL, puis écrit un <strong>snapshot JSON</strong> (fichier atomique, <code>0600</code>).
     Ce snapshot est la seule chose qui franchit la frontière vers le poste d'analyse : le moteur évalue les règles <code>expr</code>,
     construit le graphe d'attaque et produit des rapports autonomes. Le snapshot peut être chiffré (<code>rempart keygen</code>, <code>collect --encrypt-to</code>).
-    Le paquet <code>rempart_v2.1.0_airgap.zip</code> est couvert par <code>SHA256SUMS</code>, signé hors ligne en Ed25519 (<code>SHA256SUMS.sig</code>).
+    Le paquet <code>rempart_v2.2.0_airgap.zip</code> est couvert par <code>SHA256SUMS</code>, signé hors ligne en Ed25519 (<code>SHA256SUMS.sig</code>). Chaque rapport porte les empreintes des fichiers analysés, et l'auditeur peut signer les preuves (<code>rempart sign</code>).
   </p>
   <div class="diagram">
     <figure class="diagram-fig">
-      <img src="schema-rempart.svg?v=2" alt="Schéma d'architecture de Rempart : collecte LDAP et SYSVOL, snapshot JSON 0600, transfert hors ligne, moteur d'analyse, rapports HTML sous CSP, matrice ANSSI et CIS, diff de baseline" width="1100" height="470" loading="lazy">
+      <img src="schema-rempart.svg?v=3" alt="Schéma d'architecture de Rempart : collecte LDAP et SYSVOL, snapshot JSON 0600, transfert hors ligne, moteur d'analyse, rapports HTML sous CSP, matrice ANSSI et CIS, diff de baseline" width="1100" height="470" loading="lazy">
     </figure>
   </div>
   <p class="diagram-caption">Collecte et analyse sont séparées. Les sondes actives (coercition, ESC8) sont optionnelles.</p>
@@ -203,14 +203,15 @@
     <summary>Ce que Rempart apporte, et ce qu'il ne fait pas</summary>
     <div class="fold-body">
       <table>
-        <tr><th>Capacité</th><th>Rempart v2.1.0</th></tr>
+        <tr><th>Capacité</th><th>Rempart v2.2.0</th></tr>
         <tr><td>Collecte et analyse découplées (air-gapped)</td><td><span class="yes">Oui</span> : snapshot transféré (chiffrement optionnel), analyse hors ligne, <code>SHA256SUMS</code> signé</td></tr>
-        <tr><td>Règles lisibles et extensibles</td><td><span class="yes">Oui</span> : 125 règles YAML, expressions <code>expr</code>, schéma validé</td></tr>
+        <tr><td>Règles lisibles et extensibles</td><td><span class="yes">Oui</span> : 132 règles YAML, expressions <code>expr</code>, schéma validé</td></tr>
         <tr><td>Conformité ANSSI et CIS</td><td><span class="yes">Oui</span> : matrice CSV / HTML / JSON, exceptions avec échéance</td></tr>
         <tr><td>Suivi dans le temps</td><td><span class="yes">Oui</span> : <code>rempart diff</code> et baseline</td></tr>
         <tr><td>AD CS et graphe d'attaque</td><td><span class="yes">Oui</span> : ESC1–16, chemins multi-sauts (ESC1–7, RBCD, délégation, admins locaux par GPO, approbations)</td></tr>
+        <tr><td>Traçabilité et signature des preuves</td><td><span class="yes">Oui</span> : empreintes SHA-256 dans le rapport, <code>rempart sign</code> et <code>verify</code> (Ed25519)</td></tr>
         <tr><td>Détection d'intrusion temps réel</td><td><span class="no">Non</span> : hors périmètre, Rempart audite la configuration</td></tr>
-        <tr><td>Entra ID (état du locataire), sessions ouvertes, admins locaux hors GPO, sauvegarde AD</td><td><span class="no">Angles morts</span> connus en v2.1.0</td></tr>
+        <tr><td>Entra ID (état du locataire), sessions ouvertes, admins locaux hors GPO, sauvegarde AD</td><td><span class="no">Angles morts</span> connus en v2.2.0</td></tr>
       </table>
       <p class="note">Aucune comparaison chiffrée avec d'autres outils : la page décrit ce que Rempart fait, pas ce que les autres ne feraient pas.</p>
     </div>
@@ -271,32 +272,33 @@ if ($Apply) {
     <li><strong>Snapshot sensible</strong> : il contient des descripteurs de sécurité bruts. Le mode <code>0600</code> est inopérant sous Windows, d'où le chiffrement (<code>--encrypt-to</code>), à activer. Les rapports restent en clair.</li>
     <li><strong>Approbations</strong> : les chemins inter-forêts (RMP-ENT-004 et 005) n'ont été testés que sur des collectes factices, jamais entre deux forêts réelles.</li>
     <li><strong>Entra ID</strong> : l'état du locataire n'est pas lu.</li>
+    <li><strong>Signature des preuves</strong> : elle ne porte pas de date et ne prouve pas que la collecte était honnête. Pas d'horodatage qualifié ni de clé matérielle.</li>
+    <li><strong>Nouvelles règles</strong> : ESC15 ne lit pas le niveau de correctif des autorités, ESC14 ne vérifie pas qui peut écrire <code>altSecurityIdentities</code>, SMBv1 et WDigest ne lisent le registre que sur les DC.</li>
     <li><strong>Sondes actives</strong> (coercition, ESC8) : optionnelles, elles sortent du mode strictement passif.</li>
     <li><strong>Faux positifs à surveiller</strong> : ESC5 (corrigé en beta.2), seuils LAPS et audit sur d'autres langues ou OS.</li>
   </ul>
 
-  <h2 id="roadmap">5. Nouveautés de la v2.1.0</h2>
+  <h2 id="roadmap">5. Nouveautés de la v2.2.0</h2>
   <div class="roadmap">
     <div class="lane ok">
-      <h3>Confiance <span class="st st-ok">livré</span></h3>
+      <h3>Preuves <span class="st st-ok">livré</span></h3>
       <ul>
-        <li>Chiffrement des snapshots (format age, X25519 + ML-KEM-768)</li>
-        <li>Releases signées : <code>SHA256SUMS</code> signé hors ligne en Ed25519, scripts de vérification Windows et Linux</li>
+        <li>Rapport traçable : empreintes des fichiers analysés, du catalogue et des exceptions</li>
+        <li>Signature des preuves (<code>rempart sign</code> et <code>verify</code>), compatible <code>ssh-keygen</code></li>
       </ul>
     </div>
     <div class="lane ok">
       <h3>Couverture <span class="st st-ok">livré</span></h3>
       <ul>
-        <li>Chemins à travers les approbations et historique des SID</li>
-        <li>Administrateurs locaux imposés par GPO dans le graphe (RMP-ACL-024)</li>
-        <li>Constats d'entreprise RMP-ENT-001 à 005 au catalogue</li>
+        <li>ESC14 et ESC15, clés racine KDS (Golden gMSA)</li>
+        <li><code>PASSWD_NOTREQD</code>, <code>dSHeuristics</code>, SMBv1 et WDigest</li>
       </ul>
     </div>
     <div class="lane ok">
-      <h3>Robustesse <span class="st st-ok">livré</span></h3>
+      <h3>Chaîne de construction <span class="st st-ok">livré</span></h3>
       <ul>
-        <li>Fuzzing des analyseurs et <code>gosec</code> en CI</li>
-        <li>Snapshot écrit et lu en flux : à 500 000 objets, pic à la lecture de 7,2 à 1,9 Go</li>
+        <li>SBOM CycloneDX publié avec chaque binaire et dans l'archive air-gapped</li>
+        <li>Actions GitHub épinglées par empreinte, <code>govulncheck</code> figé, sept cibles de fuzzing en CI</li>
       </ul>
     </div>
   </div>
