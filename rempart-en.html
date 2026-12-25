@@ -152,7 +152,7 @@
     <div class="metric"><div class="value">~50 k</div><div class="label">Lines of Go</div></div>
     <div class="metric"><div class="value">108</div><div class="label">Test files · CI (race, govulncheck, gosec, fuzzing)</div></div>
     <div class="metric"><div class="value">0</div><div class="label">LDAP writes: read-only, offline analysis</div></div>
-    <div class="metric"><div class="value">103/124</div><div class="label">Rules compliant on the lab (score 48, measured on v2.0.0)</div></div>
+    <div class="metric"><div class="value">109/132</div><div class="label">Rules compliant on the lab: 19 failing, 4 not evaluated (score 48)</div></div>
   </div>
 
   <nav class="toc" aria-label="Contents">
@@ -272,7 +272,7 @@ if ($Apply) {
     <li><strong>Trusts</strong>: cross-forest paths (RMP-ENT-004 and 005) have only been tested on mock collections, never between two real forests.</li>
     <li><strong>Entra ID</strong>: tenant state is not read.</li>
     <li><strong>Evidence signing</strong>: a signature carries no date and does not prove that the collection was honest. No qualified timestamp or hardware key.</li>
-    <li><strong>New rules</strong>: ESC15 does not read the CA patch level, ESC14 does not check who can write <code>altSecurityIdentities</code>, and SMBv1 and WDigest read the registry on DCs only.</li>
+    <li><strong>New rules</strong>: ESC15 does not read the CA patch level, ESC14 does not check who can write <code>altSecurityIdentities</code>, and SMBv1 and WDigest read the registry on DCs only. All 7 new rules pass on the lab: their ability to flag a defect is verified by automated tests only.</li>
     <li><strong>Active probes</strong> (coercion, ESC8): optional, they go beyond strictly passive mode.</li>
     <li><strong>False positives to watch</strong>: ESC5 (fixed in beta.2), LAPS and audit thresholds on other languages or OS versions.</li>
   </ul>
