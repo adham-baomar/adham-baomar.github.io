@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Rempart : outil d'audit Active Directory et AD CS en Go, lecture seule, 142 règles YAML, graphe d'attaque, matrice ANSSI et CIS, conçu pour les environnements air-gapped.">
+<meta name="description" content="Rempart : outil d'audit Active Directory et AD CS en Go, lecture seule, 149 règles YAML, graphe d'attaque, matrice ANSSI et CIS, conçu pour les environnements air-gapped.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rempart — Audit Active Directory &amp; AD CS hors ligne">
-<meta property="og:description" content="142 règles YAML, graphe d'attaque multi-sauts, matrice de conformité ANSSI et CIS, lecture seule, air-gapped.">
+<meta property="og:description" content="149 règles YAML, graphe d'attaque multi-sauts, matrice de conformité ANSSI et CIS, lecture seule, air-gapped.">
 <meta property="og:image" content="https://adham-baomar.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -129,7 +129,7 @@
   <header>
     <div class="kicker">Projet d'outillage · Audit Active Directory &amp; AD CS</div>
     <h1>Rempart — auditer un Active Directory et sa PKI, en lecture seule et hors ligne</h1>
-    <div class="meta">Adham BAOMAR &middot; v2.3.0 &middot; bilan du 25/12/2026 &middot; développé en Go &middot; données de démonstration issues du lab <strong>lab.local</strong> (anonymisé)</div>
+    <div class="meta">Adham BAOMAR &middot; v2.4.0 &middot; bilan du 25/12/2026 &middot; développé en Go &middot; données de démonstration issues du lab <strong>lab.local</strong> (anonymisé)</div>
     <div class="stack-top">
       <div class="stack-label">Stack &amp; compétences</div>
       <div class="tags">
@@ -149,9 +149,9 @@
   </div>
 
   <div class="metrics">
-    <div class="metric"><div class="value">142</div><div class="label">Règles YAML, plus 5 constats d'entreprise</div></div>
-    <div class="metric"><div class="value">~51 k</div><div class="label">Lignes de Go</div></div>
-    <div class="metric"><div class="value">111</div><div class="label">Fichiers de test · CI (race, govulncheck, gosec, fuzzing, Samba)</div></div>
+    <div class="metric"><div class="value">149</div><div class="label">Règles YAML, plus 5 constats d'entreprise</div></div>
+    <div class="metric"><div class="value">~52 k</div><div class="label">Lignes de Go</div></div>
+    <div class="metric"><div class="value">117</div><div class="label">Fichiers de test · CI (race, govulncheck, gosec, fuzzing, Samba)</div></div>
     <div class="metric"><div class="value">0</div><div class="label">Écriture LDAP : lecture seule, analyse hors ligne</div></div>
     <div class="metric"><div class="value">109/132</div><div class="label">Règles conformes sur le lab : 19 en défaut, 4 non évaluées (score 48, mesuré en v2.2.0)</div></div>
   </div>
@@ -161,7 +161,7 @@
     <a href="#positionnement">2 · Positionnement</a>
     <a href="#regle">3 · Règle &amp; remédiation</a>
     <a href="#limites">4 · Limites</a>
-    <a href="#roadmap">5 · Nouveautés v2.3</a>
+    <a href="#roadmap">5 · Nouveautés v2.4</a>
   </nav>
 
   <h2 id="archi">1. Architecture &amp; flux</h2>
@@ -169,11 +169,11 @@
     La collecte interroge l'annuaire (LDAP) et SYSVOL, puis écrit un <strong>snapshot JSON</strong> (fichier atomique, <code>0600</code>).
     Ce snapshot est la seule chose qui franchit la frontière vers le poste d'analyse : le moteur évalue les règles <code>expr</code>,
     construit le graphe d'attaque et produit des rapports autonomes. Le snapshot peut être chiffré (<code>rempart keygen</code>, <code>collect --encrypt-to</code>).
-    Le paquet <code>rempart_v2.3.0_airgap.zip</code> est couvert par <code>SHA256SUMS</code>, signé hors ligne en Ed25519 (<code>SHA256SUMS.sig</code>). Chaque rapport porte les empreintes des fichiers analysés, et l'auditeur peut signer les preuves (<code>rempart sign</code>).
+    Le paquet <code>rempart_v2.4.0_airgap.zip</code> est couvert par <code>SHA256SUMS</code>, signé hors ligne en Ed25519 (<code>SHA256SUMS.sig</code>). Chaque rapport porte les empreintes des fichiers analysés, et l'auditeur peut signer les preuves (<code>rempart sign</code>).
   </p>
   <div class="diagram">
     <figure class="diagram-fig">
-      <img src="schema-rempart.svg?v=4" alt="Schéma d'architecture de Rempart : collecte LDAP et SYSVOL, snapshot JSON 0600, transfert hors ligne, moteur d'analyse, rapports HTML sous CSP, matrice ANSSI et CIS, diff de baseline" width="1100" height="470" loading="lazy">
+      <img src="schema-rempart.svg?v=5" alt="Schéma d'architecture de Rempart : collecte LDAP et SYSVOL, snapshot JSON 0600, transfert hors ligne, moteur d'analyse, rapports HTML sous CSP, matrice ANSSI et CIS, diff de baseline" width="1100" height="470" loading="lazy">
     </figure>
   </div>
   <p class="diagram-caption">Collecte et analyse sont séparées. Les sondes actives (coercition, ESC8) sont optionnelles.</p>
@@ -183,7 +183,7 @@
     <div class="fold-body">
       <table>
         <tr><th>Domaine</th><th>Contenu</th></tr>
-        <tr><td>Configuration AD</td><td>Privilèges, Kerberos, ACL, GPO, contrôleurs de domaine, NTLM, LSA, LAPS, tiering, approbations, traces hybrides (HYB-001..004), hygiène (systèmes hors support, comptes inutilisés), sauvegarde de l'annuaire, RODC, DNS</td></tr>
+        <tr><td>Configuration AD</td><td>Privilèges, Kerberos, ACL, GPO, contrôleurs de domaine, NTLM, LSA, LAPS, tiering, approbations, traces hybrides (HYB-001..004), hygiène (systèmes hors support, comptes inutilisés), sauvegarde de l'annuaire, RODC, DNS, confusions d'identité Kerberos, dMSA</td></tr>
         <tr><td>AD CS</td><td>Catalogue ESC1 à ESC16 (hors ESC12)</td></tr>
         <tr><td>Graphe d'attaque</td><td>Chemins multi-sauts : RBCD, délégation, ESC1–7, administrateurs locaux imposés par GPO, chemins à travers les approbations</td></tr>
         <tr><td>Audit &amp; journalisation</td><td>SACL et journaux (AUDIT-001..007)</td></tr>
@@ -203,16 +203,16 @@
     <summary>Ce que Rempart apporte, et ce qu'il ne fait pas</summary>
     <div class="fold-body">
       <table>
-        <tr><th>Capacité</th><th>Rempart v2.3.0</th></tr>
+        <tr><th>Capacité</th><th>Rempart v2.4.0</th></tr>
         <tr><td>Collecte et analyse découplées (air-gapped)</td><td><span class="yes">Oui</span> : snapshot transféré (chiffrement optionnel), analyse hors ligne, <code>SHA256SUMS</code> signé</td></tr>
-        <tr><td>Règles lisibles et extensibles</td><td><span class="yes">Oui</span> : 142 règles YAML, expressions <code>expr</code>, schéma validé</td></tr>
-        <tr><td>Conformité ANSSI et CIS</td><td><span class="yes">Oui</span> : matrice CSV / HTML / JSON, exceptions avec échéance</td></tr>
+        <tr><td>Règles lisibles et extensibles</td><td><span class="yes">Oui</span> : 149 règles YAML, expressions <code>expr</code>, schéma validé</td></tr>
+        <tr><td>Conformité ANSSI et CIS</td><td><span class="yes">Oui</span> : matrice CSV / HTML / JSON, exceptions avec échéance, signature exigible (<code>--exceptions-signers</code>)</td></tr>
         <tr><td>Suivi dans le temps</td><td><span class="yes">Oui</span> : <code>rempart diff</code> et baseline</td></tr>
         <tr><td>AD CS et graphe d'attaque</td><td><span class="yes">Oui</span> : ESC1–16 (hors ESC12), chemins multi-sauts (ESC1–7, RBCD, délégation, admins locaux par GPO, approbations)</td></tr>
         <tr><td>Traçabilité et signature des preuves</td><td><span class="yes">Oui</span> : empreintes SHA-256 dans le rapport, <code>rempart sign</code> et <code>verify</code> (Ed25519)</td></tr>
-        <tr><td>Preuve de détection</td><td><span class="yes">Oui</span> : sur un domaine Samba jetable, 24 règles conformes avant les défauts, en défaut après, rejoué en CI</td></tr>
+        <tr><td>Preuve de détection</td><td><span class="yes">Oui</span> : sur un domaine Samba jetable, 28 règles conformes avant les défauts, en défaut après, rejoué en CI</td></tr>
         <tr><td>Détection d'intrusion temps réel</td><td><span class="no">Non</span> : hors périmètre, Rempart audite la configuration</td></tr>
-        <tr><td>Entra ID (état du locataire), sessions ouvertes, admins locaux hors GPO</td><td><span class="no">Angles morts</span> connus en v2.3.0</td></tr>
+        <tr><td>Entra ID (état du locataire), sessions ouvertes, admins locaux hors GPO</td><td><span class="no">Angles morts</span> connus en v2.4.0</td></tr>
       </table>
       <p class="note">Aucune comparaison chiffrée avec d'autres outils : la page décrit ce que Rempart fait, pas ce que les autres ne feraient pas.</p>
     </div>
@@ -274,33 +274,39 @@ if ($Apply) {
     <li><strong>Approbations</strong> : les chemins inter-forêts (RMP-ENT-004 et 005) n'ont été testés que sur des collectes factices, jamais entre deux forêts réelles.</li>
     <li><strong>Entra ID</strong> : l'état du locataire n'est pas lu.</li>
     <li><strong>Signature des preuves</strong> : elle ne porte pas de date et ne prouve pas que la collecte était honnête. Pas d'horodatage qualifié ni de clé matérielle.</li>
-    <li><strong>Preuve Samba</strong> : elle couvre 24 règles. Celles qui dépendent de Windows (registre, GPO, AD CS) ne sont vérifiées que par les tests automatiques.</li>
-    <li><strong>Limites de règles</strong> : ESC15 ne lit pas le niveau de correctif des autorités, ESC14 ne vérifie pas qui peut écrire <code>altSecurityIdentities</code>, les mises à jour étendues (ESU) ne sont pas visibles dans l'annuaire.</li>
+    <li><strong>Preuve Samba</strong> : elle couvre 28 règles. Celles qui dépendent de Windows (registre, GPO, AD CS) ne sont vérifiées que par les tests automatiques, comme les deux règles dMSA (pas d'annuaire Windows Server 2025 de test).</li>
+    <li><strong>Limites de règles</strong> : ESC15 ne lit pas le niveau de correctif des autorités, ESC14 ne vérifie pas qui peut écrire <code>altSecurityIdentities</code>, les mises à jour étendues (ESU) ne sont pas visibles dans l'annuaire. Les règles de confusion d'identité ne vérifient pas les correctifs des DC.</li>
     <li><strong>Sondes actives</strong> (coercition, ESC8) : optionnelles, elles sortent du mode strictement passif.</li>
     <li><strong>Faux positifs à surveiller</strong> : ESC5 (corrigé en beta.2), seuils LAPS et audit sur d'autres langues ou OS.</li>
   </ul>
 
-  <h2 id="roadmap">5. Nouveautés de la v2.3.0</h2>
+  <h2 id="roadmap">5. Nouveautés de la v2.4.0</h2>
   <div class="roadmap">
     <div class="lane ok">
-      <h3>Hygiène <span class="st st-ok">livré</span></h3>
+      <h3>Identité <span class="st st-ok">livré</span></h3>
       <ul>
-        <li>Windows hors support, compte Invité activé</li>
-        <li>Comptes et ordinateurs inutilisés, mot de passe apparent dans une description</li>
+        <li>SPN à caractères invisibles, délégation vers krbtgt</li>
+        <li>userPrincipalName ou nom de DC porté par un autre compte</li>
       </ul>
     </div>
     <div class="lane ok">
-      <h3>Infrastructure <span class="st st-ok">livré</span></h3>
+      <h3>Privilèges et dMSA <span class="st st-ok">livré</span></h3>
       <ul>
-        <li>Sous-réseaux des DC, ancienneté de la sauvegarde de l'annuaire</li>
-        <li>Réplication des mots de passe des RODC, mises à jour DNS non sécurisées</li>
+        <li>Date de mot de passe privilégié réécrite sans changement</li>
+        <li>Création de dMSA hors Tier 0, dMSA successeur d'un compte privilégié</li>
       </ul>
     </div>
     <div class="lane ok">
-      <h3>Preuve de détection <span class="st st-ok">livré</span></h3>
+      <h3>Fiabilité <span class="st st-ok">livré</span></h3>
       <ul>
-        <li>Domaine Samba jetable avec défauts créés puis détectés (<code>scripts/lab-samba.sh</code>)</li>
-        <li>Preuve rejouée en CI à chaque demande de fusion</li>
+        <li>Exceptions signées (<code>--exceptions-signers</code>)</li>
+        <li>Une donnée non lue n'est plus comptée comme conforme</li>
+      </ul>
+    </div>
+    <div class="lane todo">
+      <h3>Trajectoire v3.0 <span class="st st-todo">à venir</span></h3>
+      <ul>
+        <li>Simulateur « What-If » sur le graphe d'attaque</li>
       </ul>
     </div>
   </div>
