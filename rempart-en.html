@@ -128,13 +128,13 @@
   <header>
     <div class="kicker">Tooling project · Active Directory &amp; AD CS audit</div>
     <h1>Rempart — auditing Active Directory and its PKI, read-only and offline</h1>
-    <div class="meta">Adham BAOMAR &middot; v3.1.0 &middot; status report of 2026-12-25 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
+    <div class="meta">Adham BAOMAR &middot; v3.2.0 &middot; status report of 2026-12-26 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
     <div class="stack-top">
       <div class="stack-label">Stack &amp; skills</div>
       <div class="tags">
         <span class="tag">Go</span><span class="tag">Active Directory</span><span class="tag">AD CS / ESC1–ESC16 (excl. ESC12)</span>
         <span class="tag">LDAP / SYSVOL</span><span class="tag">Attack graph</span><span class="tag">YAML rules (expr)</span>
-        <span class="tag">ANSSI</span><span class="tag">CIS WS2022 / WS2025</span><span class="tag">PowerShell</span><span class="tag">Pester</span><span class="tag">Sigma / SIEM</span><span class="tag">Entra ID</span><span class="tag">Air-gapped</span>
+        <span class="tag">ANSSI</span><span class="tag">CIS WS2022 / WS2025</span><span class="tag">PowerShell</span><span class="tag">Pester</span><span class="tag">Sigma / SIEM</span><span class="tag">Entra ID</span><span class="tag">Authenticode</span><span class="tag">AppLocker / WDAC</span><span class="tag">Air-gapped</span>
       </div>
     </div>
   </header>
@@ -150,18 +150,19 @@
   <div class="metrics">
     <div class="metric"><div class="value">149</div><div class="label">YAML rules, plus 5 enterprise findings</div></div>
     <div class="metric"><div class="value">~56 k</div><div class="label">Lines of Go</div></div>
-    <div class="metric"><div class="value">125</div><div class="label">Test files · CI (race, govulncheck, gosec, fuzzing, Samba)</div></div>
+    <div class="metric"><div class="value">130</div><div class="label">Test files · CI (race, govulncheck, gosec, fuzzing, Samba)</div></div>
     <div class="metric"><div class="value">0</div><div class="label">LDAP writes: read-only, offline analysis</div></div>
     <div class="metric"><div class="value">109/132</div><div class="label">Rules compliant on the lab: 19 failing, 4 not evaluated (score 48, measured on v2.2.0)</div></div>
   </div>
 
   <nav class="toc" aria-label="Contents">
     <a href="#archi">1 · Architecture</a>
-    <a href="#soc">2 · Audit → Admin → SOC</a>
-    <a href="#positionnement">3 · Positioning</a>
-    <a href="#regle">4 · Rule &amp; remediation</a>
-    <a href="#limites">5 · Limits</a>
-    <a href="#roadmap">6 · What's new in v3.1</a>
+    <a href="#homologation">2 · Accreditation</a>
+    <a href="#soc">3 · Audit → Admin → SOC</a>
+    <a href="#positionnement">4 · Positioning</a>
+    <a href="#regle">5 · Rule &amp; remediation</a>
+    <a href="#limites">6 · Limits</a>
+    <a href="#roadmap">7 · What's new in v3.2</a>
   </nav>
 
   <h2 id="archi">1. Architecture &amp; data flow</h2>
@@ -169,11 +170,11 @@
     The collector queries the directory (LDAP) and SYSVOL, then writes a <strong>JSON snapshot</strong> (atomic file, <code>0600</code>).
     That snapshot is the only thing that crosses the boundary to the analysis host: the engine evaluates the <code>expr</code> rules,
     builds the attack graph and produces self-contained reports. The snapshot can be encrypted (<code>rempart keygen</code>, <code>collect --encrypt-to</code>).
-    The <code>rempart_v3.1.0_airgap.zip</code> package is covered by <code>SHA256SUMS</code>, signed offline with Ed25519 (<code>SHA256SUMS.sig</code>). Each report carries the hashes of the analyzed files, and the auditor can sign the evidence (<code>rempart sign</code>). <code>rempart simulate</code> replays the analysis after a virtual removal, without writing anything.
+    The <code>rempart_v3.2.0_airgap.zip</code> package is covered by <code>SHA256SUMS</code>, signed offline with Ed25519 (<code>SHA256SUMS.sig</code>). Each report carries the hashes of the analyzed files, and the auditor can sign the evidence (<code>rempart sign</code>). <code>rempart simulate</code> replays the analysis after a virtual removal, without writing anything.
   </p>
   <div class="diagram">
     <figure class="diagram-fig">
-      <img src="schema-rempart-en.svg?v=7" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
+      <img src="schema-rempart-en.svg?v=8" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
     </figure>
   </div>
   <p class="diagram-caption">Collection and analysis are separated. Active probes (coercion, ESC8) are optional.</p>
@@ -194,7 +195,41 @@
     </div>
   </details>
 
-  <h2 id="soc">2. Bridging Audit → Admin → SOC</h2>
+  <h2 id="homologation">2. Hardening for accreditation (Defense / critical operators)</h2>
+  <p>Four points a security officer checks before allowing a tool into a sensitive or isolated environment.</p>
+  <div class="roadmap" style="grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));">
+    <div class="lane ok">
+      <h3>Verifiable binary</h3>
+      <ul>
+        <li><strong>Authenticode</strong>-signed <code>rempart.exe</code> (internal CA, timestamped), for AppLocker or WDAC publisher rules</li>
+        <li>Reproducible build: rebuilt from the v3.2.0 tag, the binary is identical apart from the signature</li>
+      </ul>
+    </div>
+    <div class="lane ok">
+      <h3>Protected data</h3>
+      <ul>
+        <li>Streaming hybrid post-quantum encryption (<code>X25519 + ML-KEM-768</code>), with <code>--encrypt-to</code></li>
+        <li>On Windows, NTFS ACLs restricted to the current account, with no inheritance</li>
+      </ul>
+    </div>
+    <div class="lane ok">
+      <h3>Passive collection</h3>
+      <ul>
+        <li>No active probe by default: they are requested with <code>--probe</code></li>
+        <li><code>--strict-passive</code> makes the command fail if a probe is requested</li>
+      </ul>
+    </div>
+    <div class="lane ok">
+      <h3>Evidence traceability</h3>
+      <ul>
+        <li>Hashes in the report, signing, RFC 3161 timestamping, CycloneDX SBOM</li>
+        <li>Explicit scope: 31 ANSSI AD checkpoints, 22 CIS Server 2022 and 21 CIS Server 2025 requirements</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Rempart is not qualified, certified or approved by ANSSI or CIS. Its reports do not replace an audit by a PASSI-qualified provider.</p>
+
+  <h2 id="soc">3. Bridging Audit → Admin → SOC</h2>
   <p>
     An audit finding only matters once it is fixed and then monitored. <code>rempart export</code> turns every confirmed path
     to Tier 0 into deliverables for the three roles, offline and from files.
@@ -224,7 +259,7 @@
   </div>
   <p class="note">The Sigma rules have not yet been triggered in a SIEM. The Pester test assumes the steps it does not check are present (Kerberos delegations, AD CS, local groups).</p>
 
-  <h2 id="positionnement">3. Positioning</h2>
+  <h2 id="positionnement">4. Positioning</h2>
   <p>
     Rempart is not meant to replace <strong>PingCastle</strong> or <strong>Purple Knight</strong>, which are well-established tools and natural points of comparison
     (PingCastle 3.5 was used to audit the lab: 20/100). It <strong>complements</strong> them on one specific need:
@@ -234,7 +269,7 @@
     <summary>What Rempart provides, and what it does not do</summary>
     <div class="fold-body">
       <table>
-        <tr><th>Capability</th><th>Rempart v3.1.0</th></tr>
+        <tr><th>Capability</th><th>Rempart v3.2.0</th></tr>
         <tr><td>Decoupled collection and analysis (air-gapped)</td><td><span class="yes">Yes</span>: snapshot transferred (optional encryption), offline analysis, signed <code>SHA256SUMS</code></td></tr>
         <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 149 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
         <tr><td>ANSSI and CIS compliance</td><td><span class="yes">Yes</span>: CSV / HTML / JSON matrix, exceptions with expiry, signature can be required (<code>--exceptions-signers</code>)</td></tr>
@@ -248,13 +283,13 @@
         <tr><td>Evidence timestamping</td><td><span class="yes">Yes</span>: RFC 3161 through file exchange (<code>rempart timestamp</code>)</td></tr>
         <tr><td>Entra ID correlation</td><td><span class="yes">Yes</span>: read-only export (<code>rempart entra script</code>), offline analysis</td></tr>
         <tr><td>Real-time intrusion detection</td><td><span class="no">No</span>: out of scope, Rempart audits configuration and feeds rules to the SIEM</td></tr>
-        <tr><td>Entra ID (app permissions, conditional access, Azure roles), logon sessions, local admins set outside GPO</td><td><span class="no">Known blind spots</span> in v3.1.0</td></tr>
+        <tr><td>Entra ID (app permissions, conditional access, Azure roles), logon sessions, local admins set outside GPO</td><td><span class="no">Known blind spots</span> in v3.2.0</td></tr>
       </table>
       <p class="note">No figures are compared with other tools: this page describes what Rempart does, not what others do not.</p>
     </div>
   </details>
 
-  <h2 id="regle">4. Example rule and remediation</h2>
+  <h2 id="regle">5. Example rule and remediation</h2>
   <div class="callout">
     <strong>Illustrative</strong> example: the syntax is simplified for readability and does not reproduce the repository's full schema.
     It reflects a real lab finding: a Tier 0 admin account that is a permanent member of Enterprise Admins.
@@ -304,7 +339,7 @@ if ($Apply) {
     </div>
   </details>
 
-  <h2 id="limites">5. Known limits</h2>
+  <h2 id="limites">6. Known limits</h2>
   <ul>
     <li><strong>Sensitive snapshot</strong>: it contains raw security descriptors. The <code>0600</code> mode has no effect on Windows, hence encryption (<code>--encrypt-to</code>), which must be turned on. Reports stay in clear text.</li>
     <li><strong>Trusts</strong>: cross-forest paths (RMP-ENT-004 and 005) have only been tested on mock collections, never between two real forests.</li>
@@ -313,33 +348,29 @@ if ($Apply) {
     <li><strong>Samba proof</strong>: it covers 28 rules. Rules that depend on Windows (registry, GPO, AD CS) are verified by automated tests only, as are the two dMSA rules (no Windows Server 2025 test directory).</li>
     <li><strong>Rule limits</strong>: ESC15 does not read the CA patch level, ESC14 does not check who can write <code>altSecurityIdentities</code>, and Extended Security Updates (ESU) are not visible in the directory. Identity confusion rules do not check DC patches.</li>
     <li><strong>Simulation</strong>: it removes members, rights and GPO links, not Kerberos delegations, local groups or rights read from a CA registry. The forest report has no executive summary.</li>
-    <li><strong>Active probes</strong> (coercion, ESC8): optional, they go beyond strictly passive mode.</li>
+    <li><strong>Active probes</strong> (AD CS web enrollment, PKI HTTP endpoints, coercion): off by default. Without <code>--probe</code>, several PKI rules are not evaluated.</li>
+    <li><strong>Code signing</strong>: the certification authority is internal and must be imported on the host. AppLocker and WDAC policies have not been applied in enforcement mode.</li>
     <li><strong>False positives to watch</strong>: ESC5 (fixed in beta.2), LAPS and audit thresholds on other languages or OS versions.</li>
   </ul>
 
-  <h2 id="roadmap">6. What's new in v3.1.0</h2>
+  <h2 id="roadmap">7. What's new in v3.2.0</h2>
   <div class="roadmap">
     <div class="lane ok">
-      <h3>Audit → Admin → SOC <span class="st st-ok">shipped</span></h3>
+      <h3>Windows security <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>Pester tests and Sigma rules generated from open paths</li>
-        <li>Offline interactive attack graph</li>
+        <li>ACLs restricted to the current account on sensitive files</li>
+        <li>Authenticode signing of <code>rempart.exe</code></li>
       </ul>
     </div>
     <div class="lane ok">
-      <h3>Evidence <span class="st st-ok">shipped</span></h3>
+      <h3>Collection and scope <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>RFC 3161 timestamping of a report or snapshot</li>
-      </ul>
-    </div>
-    <div class="lane ok">
-      <h3>Hybrid <span class="st st-ok">shipped</span></h3>
-      <ul>
-        <li>Offline Entra ID correlation (RMP-ENTRA-001 to 006)</li>
+        <li><code>--probe</code> and <code>--strict-passive</code></li>
+        <li>ANSSI / CIS scope statement in the report</li>
       </ul>
     </div>
     <div class="lane todo">
-      <h3>Looking ahead: v3.2 / v4.0 <span class="st st-todo">upcoming</span></h3>
+      <h3>Looking ahead: v4.0 <span class="st st-todo">upcoming</span></h3>
       <ul>
         <li><code>.evtx</code> log analysis</li>
         <li>Windows Firewall audit</li>
