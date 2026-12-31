@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Rempart: an Active Directory and AD CS audit tool written in Go. Read-only, 149 YAML rules, attack graph, ANSSI and CIS compliance matrix, built for air-gapped environments.">
+<meta name="description" content="Rempart: an Active Directory and AD CS audit tool written in Go. Read-only, 150 YAML rules, attack graph, ANSSI and CIS compliance matrix, built for air-gapped environments.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rempart — Offline Active Directory &amp; AD CS Audit">
-<meta property="og:description" content="149 YAML rules, multi-hop attack graph, ANSSI and CIS compliance matrix, read-only, air-gapped.">
+<meta property="og:description" content="150 YAML rules, multi-hop attack graph, ANSSI and CIS compliance matrix, read-only, air-gapped.">
 <meta property="og:image" content="https://adham-baomar.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -128,7 +128,7 @@
   <header>
     <div class="kicker">Tooling project · Active Directory &amp; AD CS audit</div>
     <h1>Rempart — auditing Active Directory and its PKI, read-only and offline</h1>
-    <div class="meta">Adham BAOMAR &middot; v3.4.0 &middot; status report of 2026-12-29 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
+    <div class="meta">Adham BAOMAR &middot; v4.0.0 &middot; status report of 2026-12-31 &middot; written in Go &middot; demo data from the anonymized <strong>lab.local</strong> lab</div>
     <div class="stack-top">
       <div class="stack-label">Stack &amp; skills</div>
       <div class="tags">
@@ -148,9 +148,9 @@
   </div>
 
   <div class="metrics">
-    <div class="metric"><div class="value">149</div><div class="label">YAML rules, plus 5 enterprise findings</div></div>
-    <div class="metric"><div class="value">~59 k</div><div class="label">Lines of Go</div></div>
-    <div class="metric"><div class="value">140</div><div class="label">Test files · CI (race, govulncheck, gosec, fuzzing, Samba)</div></div>
+    <div class="metric"><div class="value">150</div><div class="label">YAML rules, plus 5 enterprise findings</div></div>
+    <div class="metric"><div class="value">~65 k</div><div class="label">Lines of Go</div></div>
+    <div class="metric"><div class="value">155</div><div class="label">Test files · CI (race, govulncheck, gosec, fuzzing, Samba)</div></div>
     <div class="metric"><div class="value">0</div><div class="label">LDAP writes: read-only, offline analysis</div></div>
     <div class="metric"><div class="value">109/132</div><div class="label">Rules compliant on the lab: 19 failing, 4 not evaluated (score 48, measured on v2.2.0)</div></div>
   </div>
@@ -162,7 +162,7 @@
     <a href="#positionnement">4 · Positioning</a>
     <a href="#regle">5 · Rule &amp; remediation</a>
     <a href="#limites">6 · Limits</a>
-    <a href="#roadmap">7 · What's new in v3.3 and v3.4</a>
+    <a href="#roadmap">7 · What's new in v3.5 and v4.0</a>
   </nav>
 
   <h2 id="archi">1. Architecture &amp; data flow</h2>
@@ -170,11 +170,11 @@
     The collector queries the directory (LDAP) and SYSVOL, then writes a <strong>JSON snapshot</strong> (atomic file, <code>0600</code>).
     That snapshot is the only thing that crosses the boundary to the analysis host: the engine evaluates the <code>expr</code> rules,
     builds the attack graph and produces self-contained reports. The snapshot can be encrypted (<code>rempart keygen</code>, <code>collect --encrypt-to</code>).
-    The <code>rempart_v3.4.0_airgap.zip</code> package is covered by <code>SHA256SUMS</code>, signed offline with Ed25519 (<code>SHA256SUMS.sig</code>). Each report carries the hashes of the analyzed files, and the auditor can sign the evidence (<code>rempart sign</code>). <code>rempart simulate</code> replays the analysis after a virtual removal, without writing anything. Before collecting, <code>rempart doctor</code> checks the prerequisites read-only, and <code>rempart wizard</code> builds the commands step by step.
+    The <code>rempart_v4.0.0_airgap.zip</code> package is covered by <code>SHA256SUMS</code>, signed offline with Ed25519 (<code>SHA256SUMS.sig</code>). Each report carries the hashes of the analyzed files, and the auditor can sign the evidence (<code>rempart sign</code>). <code>rempart simulate</code> replays the analysis after a virtual removal, without writing anything. Before collecting, <code>rempart doctor</code> checks the prerequisites read-only, and <code>rempart wizard</code> builds the commands step by step. Since v4.0, <code>rempart ui</code> brings these steps together in the browser, on <code>127.0.0.1</code> only: only collection contacts the domain controllers, and no password is typed into the page.
   </p>
   <div class="diagram">
     <figure class="diagram-fig">
-      <img src="schema-rempart-en.svg?v=9" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
+      <img src="schema-rempart-en.svg?v=10" alt="Rempart architecture diagram: LDAP and SYSVOL collection, 0600 JSON snapshot, offline transfer, analysis engine, CSP-protected HTML reports, ANSSI and CIS matrix, baseline diff" width="1100" height="470" loading="lazy">
     </figure>
   </div>
   <p class="diagram-caption">Collection and analysis are separated. Active probes (coercion, ESC8) are optional.</p>
@@ -269,9 +269,9 @@
     <summary>What Rempart provides, and what it does not do</summary>
     <div class="fold-body">
       <table>
-        <tr><th>Capability</th><th>Rempart v3.4.0</th></tr>
+        <tr><th>Capability</th><th>Rempart v4.0.0</th></tr>
         <tr><td>Decoupled collection and analysis (air-gapped)</td><td><span class="yes">Yes</span>: snapshot transferred (optional encryption), offline analysis, signed <code>SHA256SUMS</code></td></tr>
-        <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 149 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
+        <tr><td>Readable, extensible rules</td><td><span class="yes">Yes</span>: 150 YAML rules, <code>expr</code> expressions, validated schema</td></tr>
         <tr><td>ANSSI and CIS compliance</td><td><span class="yes">Yes</span>: CSV / HTML / JSON matrix, exceptions with expiry, signature can be required (<code>--exceptions-signers</code>)</td></tr>
         <tr><td>Tracking over time</td><td><span class="yes">Yes</span>: <code>rempart diff</code>, baseline and score history curve (<code>analyze --history</code>)</td></tr>
         <tr><td>AD CS and attack graph</td><td><span class="yes">Yes</span>: ESC1–16 (excl. ESC12), multi-hop paths (ESC1–7, RBCD, delegation, GPO local admins, trusts)</td></tr>
@@ -284,8 +284,11 @@
         <tr><td>Admin and SOC deliverables</td><td><span class="yes">Yes</span>: Pester tests, Sigma rules, offline interactive graph</td></tr>
         <tr><td>Evidence timestamping</td><td><span class="yes">Yes</span>: RFC 3161 through file exchange (<code>rempart timestamp</code>)</td></tr>
         <tr><td>Entra ID correlation</td><td><span class="yes">Yes</span>: read-only export (<code>rempart entra script</code>), offline analysis</td></tr>
+        <tr><td>Graphical interface</td><td><span class="yes">Yes</span>: <code>rempart ui</code>, local, Executive and Technical views, same rules and score as the command line</td></tr>
+        <tr><td>Tier 0 drift</td><td><span class="yes">Yes</span>: <code>rempart drift</code>, signed reference can be required, <code>--fail-on-change</code></td></tr>
+        <tr><td>Domain controller patch level</td><td><span class="yes">Partial</span>: RMP-PROTO-046, dated table of 9 CVEs, replaceable with a signed file</td></tr>
         <tr><td>Real-time intrusion detection</td><td><span class="no">No</span>: out of scope, Rempart audits configuration and feeds rules to the SIEM</td></tr>
-        <tr><td>Entra ID (app permissions, conditional access, Azure roles), logon sessions, local admins set outside GPO</td><td><span class="no">Known blind spots</span> in v3.4.0</td></tr>
+        <tr><td>Entra ID (app permissions, conditional access, Azure roles), logon sessions, local admins set outside GPO</td><td><span class="no">Known blind spots</span> in v4.0.0</td></tr>
       </table>
       <p class="note">No figures are compared with other tools: this page describes what Rempart does, not what others do not.</p>
     </div>
@@ -348,38 +351,30 @@ if ($Apply) {
     <li><strong>Entra ID</strong>: the correlation has only been tried on a hand-built export, never on a real tenant. Only directory roles are read.</li>
     <li><strong>Evidence signing</strong>: a signature carries no date and does not prove that the collection was honest. RFC 3161 timestamping assumes a time authority you operate: it is not an eIDAS qualified timestamp. No hardware key.</li>
     <li><strong>Samba proof</strong>: it covers 28 rules. Rules that depend on Windows (registry, GPO, AD CS) are verified by automated tests only, as are the two dMSA rules (no Windows Server 2025 test directory).</li>
-    <li><strong>Rule limits</strong>: ESC15 does not read the CA patch level, ESC14 does not check who can write <code>altSecurityIdentities</code>, and Extended Security Updates (ESU) are not visible in the directory. Identity confusion rules do not check DC patches.</li>
+    <li><strong>Rule limits</strong>: ESC15 does not read the CA patch level, ESC14 does not check who can write <code>altSecurityIdentities</code>, and Extended Security Updates (ESU) are not visible in the directory. DC patch level is checked for 9 CVEs (builds 14393, 17763, 20348 and 26100), hotpatches excluded.</li>
     <li><strong>Simulation</strong>: it removes members, rights and GPO links, not Kerberos delegations, local groups or rights read from a CA registry. The executive summary and dashboard apply to a domain report, not the forest report.</li>
+    <li><strong>Graphical interface</strong>: collecting from it requires the Windows session (SSPI) or a Kerberos ticket, signing stays on the command line, and a browser extension can read the page: open it from a privileged access workstation (PAW).</li>
     <li><strong>Active probes</strong> (AD CS web enrollment, PKI HTTP endpoints, coercion): off by default. Without <code>--probe</code>, several PKI rules are not evaluated.</li>
     <li><strong>Code signing</strong>: the certification authority is internal and must be imported on the host. AppLocker and WDAC policies have not been applied in enforcement mode.</li>
     <li><strong>False positives to watch</strong>: ESC5 (fixed in beta.2), LAPS and audit thresholds on other languages or OS versions.</li>
   </ul>
 
-  <h2 id="roadmap">7. What's new in versions 3.3 and 3.4</h2>
+  <h2 id="roadmap">7. What's new in versions 3.5 and 4.0</h2>
   <div class="roadmap">
     <div class="lane ok">
-      <h3>v3.4 · Dashboard <span class="st st-ok">shipped</span></h3>
+      <h3>v4.0 · Local interface <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li>Executive and Technical / Admin views, key indicator cards</li>
-        <li>Score gauge, per-domain profile, severity vs. effort matrix</li>
-        <li>Score history with <code>analyze --history</code></li>
+        <li><code>rempart ui</code>: collection, diagnostics, results and exports in the browser</li>
+        <li>Comparison of two audits and simulation, one click from an attack path</li>
+        <li>Exception and rule editing, with a trial run on a snapshot</li>
+        <li>Single-use token, Host and Origin header checks, strict CSP, no external resource</li>
       </ul>
     </div>
     <div class="lane ok">
-      <h3>v3.3 · Administrator comfort <span class="st st-ok">shipped</span></h3>
+      <h3>v3.5 · Drift and patches <span class="st st-ok">shipped</span></h3>
       <ul>
-        <li><code>rempart wizard</code> and <code>rempart doctor</code></li>
-        <li><code>latest</code> instead of a snapshot name</li>
-        <li><code>collect</code> progress line</li>
-      </ul>
-    </div>
-    <div class="lane todo">
-      <h3>Looking ahead: v4.0 <span class="st st-todo">upcoming</span></h3>
-      <ul>
-        <li><code>.evtx</code> log analysis</li>
-        <li>Windows Firewall audit</li>
-        <li>Signed Tier 0 reference state</li>
-        <li>Certification authority compromise simulation</li>
+        <li><code>rempart drift</code>: Tier 0 drift between two snapshots, signed reference</li>
+        <li>RMP-PROTO-046 (critical): DC missing a fix for a CVE from a dated table; scores can drop compared with 3.4</li>
       </ul>
     </div>
   </div>
