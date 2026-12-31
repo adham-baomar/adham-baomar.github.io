@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;sha256-JkJyu6Xu13wKIa6d&#43;KRqvLqCiUqwqP1xtmMR85zZmjU=&#39;; script-src &#39;sha256-jCw&#43;v8gP7qQmDPGTZ3qwFkEt38nht/tnEEt2we76SkE=&#39;; img-src data:; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; style-src &#39;sha256-NUuxgoH&#43;fHrX5GNw0UOJrX/qet7amoDixkREBCG0ZE4=&#39;; script-src &#39;sha256-jCw&#43;v8gP7qQmDPGTZ3qwFkEt38nht/tnEEt2we76SkE=&#39;; img-src data:; base-uri &#39;none&#39;; form-action &#39;none&#39;">
 <meta name="referrer" content="no-referrer">
 <meta name="generator" content="rempart v4.0.0&#43;b14bae4">
 <title>Rempart : lab.local (2026-12-31)</title>
@@ -152,6 +152,19 @@ table.paths tr.cond { opacity: .8; }
 ol.chain { margin: 0; padding-left: 18px; }
 ol.chain .node { font-weight: 600; }
 ol.chain .arrow { color: var(--accent); }
+/* Téléphones : rien ne doit élargir la page */
+@media screen and (max-width: 600px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > * { min-width: 0; }
+  .panel { padding: 12px; }
+  table { display: block; overflow-x: auto; }
+  th, td { padding-left: 5px; padding-right: 5px; }
+  table.panel { padding: 4px; font-size: 12px; hyphens: auto; }
+  table.panel th, table.panel td { padding-left: 3px; padding-right: 3px; }
+  table.panel .badge { padding-left: 5px; padding-right: 5px; }
+  table.panel th.num { white-space: normal; }
+  dl.meta dd { min-width: 0; overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>

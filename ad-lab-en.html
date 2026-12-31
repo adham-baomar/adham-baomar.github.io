@@ -119,6 +119,13 @@
   .fold-body .lane { background: var(--bg); }
   .lang-switch { display: inline-block; margin-top: .9rem; color: var(--accent); text-decoration: none; border: 1px solid var(--border); border-radius: 6px; padding: .25rem .7rem; font-size: .85rem; }
   .lang-switch:hover, .lang-switch:focus-visible { border-color: var(--accent); }
+/* Téléphones : les tableaux tiennent dans l'écran ou défilent seuls */
+  @media screen and (max-width: 600px) {
+    table { display: block; overflow-x: auto; font-size: .82rem; }
+    th, td { padding-left: .35rem; padding-right: .35rem; }
+    td code { overflow-wrap: anywhere; }
+    .st { padding: .1rem .4rem; }
+  }
 </style>
 </head>
 <body>
