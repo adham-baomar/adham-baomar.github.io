@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rempart — Offline Active Directory &amp; AD CS Audit">
 <meta property="og:description" content="150 YAML rules, multi-hop attack graph, ANSSI and CIS compliance matrix, read-only, air-gapped.">
-<meta property="og:image" content="https://adham-baomar.github.io/og-image.png">
+<meta property="og:image" content="https://adham-baomar.github.io/rempart-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -120,6 +120,13 @@
   pre.code code { background: none; padding: 0; color: var(--text); font-size: inherit; }
   .yes { color: var(--accent2); font-weight: 600; } .no { color: #fbbf24; font-weight: 600; }
   td:first-child { white-space: normal; }
+  /* ===== Démo animée ===== */
+  .demo { margin: 2rem 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .75rem; }
+  .demo a { display: block; }
+  .demo img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; }
+  .demo figcaption { color: var(--muted); font-size: .88rem; line-height: 1.55; padding: .75rem .25rem 0; }
+  .demo figcaption strong { color: var(--accent2); }
+  @media (max-width: 600px) { .demo { padding: .4rem; } .demo figcaption { font-size: .82rem; } }
 </style>
 </head>
 <body>
@@ -154,6 +161,13 @@
     <div class="metric"><div class="value">0</div><div class="label">LDAP writes: read-only, offline analysis</div></div>
     <div class="metric"><div class="value">109/132</div><div class="label">Rules compliant on the lab: 19 failing, 4 not evaluated (score 48, measured on v2.2.0)</div></div>
   </div>
+
+  <figure class="demo">
+    <a href="rempart-demo.gif?v=2" target="_blank" rel="noopener" aria-label="Open the demo at full size">
+      <img src="rempart-demo.gif?v=2" alt="Animated demo of the Rempart v4.0.0 local interface on the lab: dashboard, findings, attack paths to Tier 0, report" width="1791" height="836" loading="lazy" decoding="async">
+    </a>
+    <figcaption><strong>1.</strong> Dashboard: executive and technical views. <strong>2.</strong> Failed checks and attack paths to Tier 0. <strong>3.</strong> What-if simulation: priority cuts and their computed effect, with nothing modified. Click to enlarge.</figcaption>
+  </figure>
 
   <nav class="toc" aria-label="Contents">
     <a href="#archi">1 · Architecture</a>

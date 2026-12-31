@@ -7,7 +7,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Rempart — Audit Active Directory &amp; AD CS hors ligne">
 <meta property="og:description" content="150 règles YAML, graphe d'attaque multi-sauts, matrice de conformité ANSSI et CIS, lecture seule, air-gapped.">
-<meta property="og:image" content="https://adham-baomar.github.io/og-image.png">
+<meta property="og:image" content="https://adham-baomar.github.io/rempart-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -121,6 +121,13 @@
   pre.code code { background: none; padding: 0; color: var(--text); font-size: inherit; }
   .yes { color: var(--accent2); font-weight: 600; } .no { color: #fbbf24; font-weight: 600; }
   td:first-child { white-space: normal; }
+  /* ===== Démo animée ===== */
+  .demo { margin: 2rem 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: .75rem; }
+  .demo a { display: block; }
+  .demo img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; }
+  .demo figcaption { color: var(--muted); font-size: .88rem; line-height: 1.55; padding: .75rem .25rem 0; }
+  .demo figcaption strong { color: var(--accent2); }
+  @media (max-width: 600px) { .demo { padding: .4rem; } .demo figcaption { font-size: .82rem; } }
 </style>
 </head>
 <body>
@@ -155,6 +162,13 @@
     <div class="metric"><div class="value">0</div><div class="label">Écriture LDAP : lecture seule, analyse hors ligne</div></div>
     <div class="metric"><div class="value">109/132</div><div class="label">Règles conformes sur le lab : 19 en défaut, 4 non évaluées (score 48, mesuré en v2.2.0)</div></div>
   </div>
+
+  <figure class="demo">
+    <a href="rempart-demo.gif?v=2" target="_blank" rel="noopener" aria-label="Ouvrir la démonstration en taille réelle">
+      <img src="rempart-demo.gif?v=2" alt="Démonstration animée de l'interface locale de Rempart v4.0.0 sur le lab : tableau de bord, indicateurs, chemins d'attaque vers le Tier 0, rapport" width="1791" height="836" loading="lazy" decoding="async">
+    </a>
+    <figcaption><strong>1.</strong> Tableau de bord : vues Direction et Technique. <strong>2.</strong> Indicateurs en défaut et chemins d'attaque vers le Tier 0. <strong>3.</strong> Simulation What-If : les coupures prioritaires et leur effet calculé, sans rien modifier. Cliquer pour agrandir.</figcaption>
+  </figure>
 
   <nav class="toc" aria-label="Sommaire">
     <a href="#archi">1 · Architecture</a>
